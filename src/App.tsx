@@ -1,66 +1,169 @@
-// ==========================================
-// PVS Vibe Mode: Frontend Entry Point
-// ==========================================
-// This file contains the core React structure.
-// Feel free to modify sections, add new components, or tweak animations.
-// All CTAs are currently directed to WhatsApp (11) 91558-9705.
-
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { 
-  ArrowRight, 
-  MessageCircle, 
-  CheckCircle2, 
-  ChevronDown, 
-  Menu, 
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'motion/react';
+import {
+  ArrowRight,
+  MessageCircle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
   X,
   Instagram,
-  Facebook,
-  Linkedin,
-  Phone,
-  TrendingUp
+  Mail,
+  MapPin,
+  TrendingUp,
+  Sparkles,
+  Play,
 } from 'lucide-react';
-import { SERVICES, METHOD_STEPS, FAQS } from './constants';
+import {
+  BRAND,
+  METRICS,
+  CLIENTS,
+  SERVICES,
+  RESULT_SHOWCASE,
+  METHOD_STEPS,
+  DIFFERENTIATORS,
+  FAQS,
+} from './constants';
+
+const AnimatedNumber = ({
+  target,
+  prefix = '',
+  suffix = '',
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+}) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
+
+  useEffect(() => {
+    if (!isInView) return;
+    let start = 0;
+    const duration = 1400;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      start = Math.round(eased * target);
+      setCount(start);
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    };
+
+    requestAnimationFrame(tick);
+  }, [isInView, target]);
+
+  return (
+    <span ref={ref}>
+      {prefix}
+      {count}
+      {suffix}
+    </span>
+  );
+};
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navLinks = [
+    { href: '#resultados', label: 'Resultados' },
+    { href: '#quem-somos', label: 'Quem Somos' },
+    { href: '#servicos', label: 'O Que Fazemos' },
+    { href: '#metodo', label: 'Método' },
+    { href: '#faq', label: 'FAQ' },
+  ];
+
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/80 backdrop-blur-lg py-4 border-b border-white/10' : 'bg-transparent py-6'}`}>
+    <nav
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#111111]/90 backdrop-blur-xl py-3.5 border-b border-[#FAF9F6]/10 shadow-lg shadow-black/50'
+          : 'bg-transparent py-5'
+      }`}
+    >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span className="font-display font-extrabold text-2xl tracking-tighter text-brand-purple">PVS</span>
+        <a href="#" className="flex items-center gap-2.5 group">
+          <span className="font-display font-black text-2xl tracking-tighter gradient-text">
+            PVS
+          </span>
+          <span className="hidden sm:inline-block text-xs uppercase tracking-[0.2em] text-slate-400 border-l border-white/15 pl-2.5">
+            Agência
+          </span>
+        </a>
+
+        <div className="hidden md:flex items-center gap-7 font-medium text-sm text-slate-300">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="hover:text-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-brand-purple hover:after:w-full after:transition-all"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
-          <a href="#servicos" className="hover:text-white transition-colors">Serviços</a>
-          <a href="#metodo" className="hover:text-white transition-colors">Método</a>
-          <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href={BRAND.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 rounded-full bg-brand-purple hover:bg-brand-purple-dark text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_28px_rgba(139,92,246,0.5)] flex items-center gap-2"
+          >
+            Solicitar Orçamento <ArrowRight size={15} />
+          </a>
         </div>
 
-        <button className="md:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X /> : <Menu />}
+        <button
+          className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Abrir menu"
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-black border-b border-white/10 p-6 flex flex-col gap-4 md:hidden"
+            exit={{ opacity: 0, y: -16 }}
+            className="absolute top-full left-0 w-full bg-[#090910]/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col gap-4 md:hidden"
           >
-            <a href="#servicos" onClick={() => setIsMenuOpen(false)} className="text-lg">Serviços</a>
-            <a href="#metodo" onClick={() => setIsMenuOpen(false)} className="text-lg">Método</a>
-            <a href="#faq" onClick={() => setIsMenuOpen(false)} className="text-lg">FAQ</a>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-lg font-medium text-slate-200 hover:text-brand-purple-light transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={BRAND.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMenuOpen(false)}
+              className="btn-primary mt-2 text-center"
+            >
+              Solicitar Orçamento <ArrowRight size={16} />
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -69,87 +172,118 @@ const Navbar = () => {
 };
 
 const Hero = () => (
-  <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
-    <div className="purple-glow top-[-10%] right-[-10%] opacity-50" />
-    <div className="purple-glow bottom-[-10%] left-[-10%] opacity-30" />
-    
-    <div className="container mx-auto px-6">
-      <div className="flex flex-col md:flex-row items-center gap-12">
-        <div className="flex-1 text-center md:text-left">
+  <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-grid">
+    <div className="purple-glow -top-24 -right-24 opacity-60" />
+    <div className="purple-glow -bottom-24 -left-24 opacity-35" />
+
+    <div className="container mx-auto px-6 relative z-10">
+      <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex-1 text-center lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block py-1 px-4 rounded-full bg-brand-purple/10 border border-brand-purple/20 text-brand-purple text-xs font-bold mb-6 tracking-widest uppercase">
-              Marketing de Performance
-            </span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl leading-[1.1] mb-6">
-              Sua empresa precisa de <span className="text-brand-purple">mais visibilidade</span>
-              <br />
-              para ter <span className="underline decoration-brand-purple/50">mais resultados.</span>
+            <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-brand-purple/10 border border-brand-purple/30 text-brand-purple-light text-xs font-bold mb-6 tracking-widest uppercase">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Agência de Marketing &amp; Performance
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-[1.08] mb-6">
+              Transformamos sua empresa em uma{' '}
+              <span className="gradient-text">marca que gera resultados.</span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl">
-              Cuidamos de toda sua presença digital com redes sociais, site, tráfego pago, Google Ads e captação de conteúdo para transformar sua empresa em uma marca forte e profissional.
+
+            <p className="text-lg md:text-xl text-slate-400 mb-9 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Mais de <strong className="text-white">10 milhões de visualizações</strong> geradas
+              com estratégia, captação profissional, sites de alta conversão e tráfego pago.
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-8">
-              <a href="https://wa.me/5511915589705" className="btn-primary">
-                Quero estruturar meu marketing! <ArrowRight size={18} />
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+              <a
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Quero estruturar meu marketing <ArrowRight size={18} />
+              </a>
+              <a href="#resultados" className="btn-secondary">
+                <Play size={16} className="text-brand-purple-light" /> Ver Resultados
               </a>
             </div>
 
-            <p className="text-sm text-slate-500 italic">
-              <span className="text-brand-purple font-semibold">Você não precisa fazer tudo de uma vez.</span> Nós construímos isso com você, etapa por etapa.
-            </p>
+            <div className="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10">
+              <div>
+                <p className="text-2xl sm:text-3xl font-display font-extrabold gradient-text">
+                  +10M
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5">Visualizações</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                  +36
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5">Clientes ativos</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                  +267
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5">Projetos entregues</p>
+              </div>
+            </div>
           </motion.div>
         </div>
 
-        <div className="flex-1 relative">
+        <div className="flex-1 w-full max-w-lg lg:max-w-none relative">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative z-10"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-brand-purple/20">
-              {/* VIBE MODE: HERO IMAGE */}
-              <img 
-                src="/agenciapvs.PNG" 
-                alt="Marketing Dashboard" 
-                className="w-full h-auto"
-                referrerPolicy="no-referrer"
+            <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-b from-brand-purple/20 via-[#0d0d16] to-[#050508] shadow-2xl shadow-brand-purple/20 p-4 sm:p-6">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(139,92,246,0.22),transparent_65%)] pointer-events-none" />
+              <img
+                src="/pvs-boneco-hero.png"
+                alt="Agência PVS - Estratégia Digital"
+                className="w-full h-auto max-h-[460px] object-contain mx-auto relative z-10 drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]"
               />
             </div>
-            
-            <motion.div 
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl"
+
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-4 -right-2 sm:-right-6 glass-card px-4 py-3 shadow-xl border-emerald-400/30 bg-[#0b0b14]/90 z-20"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-500">
-                  <TrendingUp size={20} />
+                <div className="w-9 h-9 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400">
+                  <TrendingUp size={18} />
                 </div>
                 <div>
-                  <p className="text-[10px] text-black uppercase font-bold">Visualizações geradas</p>
-                  <p className="text-lg font-bold text-black">+142%</p>
+                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+                    Alcance Comprovado
+                  </p>
+                  <p className="text-base font-display font-extrabold text-white">+10M Views</p>
                 </div>
               </div>
             </motion.div>
 
-            <motion.div 
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute -bottom-6 -left-6 glass-card p-4 shadow-xl"
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+              className="absolute -bottom-4 -left-2 sm:-left-6 glass-card px-4 py-3 shadow-xl border-brand-purple/30 bg-[#0b0b14]/90 z-20"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-brand-purple/20 rounded-full flex items-center justify-center text-brand-purple">
-                  <Instagram size={20} />
+                <div className="w-9 h-9 bg-brand-purple/20 rounded-xl flex items-center justify-center text-brand-purple-light">
+                  <Instagram size={18} />
                 </div>
                 <div>
-                  <p className="text-[10px] text-slate-400 uppercase font-bold">Alcance Mensal</p>
-                  <p className="text-lg font-bold">85.4k</p>
+                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+                    Instagram Oficial
+                  </p>
+                  <p className="text-sm font-bold text-white">{BRAND.instagramHandle}</p>
                 </div>
               </div>
             </motion.div>
@@ -160,112 +294,516 @@ const Hero = () => (
   </section>
 );
 
-const SectionHeading = ({ title, subtitle, centered = true }: { title: string, subtitle?: string, centered?: boolean }) => (
-  <div className={`mb-16 ${centered ? 'text-center mx-auto max-w-3xl' : ''}`}>
-    <h2 className="text-3xl md:text-5xl mb-6 leading-tight">{title}</h2>
-    {subtitle && <p className="text-lg text-slate-400">{subtitle}</p>}
+const ClientsMarquee = () => (
+  <section className="py-10 border-y border-white/10 bg-white/[0.015] overflow-hidden">
+    <div className="container mx-auto px-6 mb-5 text-center">
+      <p className="text-xs uppercase tracking-[0.25em] text-slate-500 font-semibold">
+        Empresas que confiam na Agência PVS
+      </p>
+    </div>
+    <div className="flex overflow-hidden">
+      <motion.div
+        animate={{ x: ['0%', '-50%'] }}
+        transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+        className="flex gap-12 md:gap-20 items-center whitespace-nowrap px-6"
+      >
+        {[...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, idx) => (
+          <div
+            key={`${client.name}-${idx}`}
+            className="h-20 w-28 flex items-center justify-center flex-shrink-0 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+          >
+            <img
+              src={client.logo}
+              alt={client.name}
+              className="max-h-full max-w-full object-contain rounded-lg"
+            />
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  </section>
+);
+
+const SectionHeading = ({
+  badge,
+  title,
+  subtitle,
+  centered = true,
+}: {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  centered?: boolean;
+}) => (
+  <div className={`mb-14 ${centered ? 'text-center mx-auto max-w-3xl' : ''}`}>
+    {badge && (
+      <span className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-brand-purple/10 border border-brand-purple/25 text-brand-purple-light text-xs font-bold uppercase tracking-widest mb-4">
+        <Sparkles size={13} /> {badge}
+      </span>
+    )}
+    <h2 className="text-3xl md:text-5xl mb-4 leading-tight">{title}</h2>
+    {subtitle && <p className="text-base md:text-lg text-slate-400 leading-relaxed">{subtitle}</p>}
   </div>
 );
 
-const ProblemSection = () => (
-  <section className="py-24 bg-zinc-950/50">
+const ResultsSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? RESULT_SHOWCASE.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === RESULT_SHOWCASE.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <section id="resultados" className="py-24 relative overflow-hidden">
+      <div className="purple-glow top-10 left-1/2 -translate-x-1/2 opacity-30" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <SectionHeading
+          badge="Resultados Reais"
+          title="Números que comprovam nossa entrega"
+          subtitle="Não trabalhamos com métricas de vaidade. Unimos conteúdo estratégico, captação de alto nível e tráfego pago para gerar atenção e vendas."
+        />
+
+        <div className="grid md:grid-cols-3 gap-6 mb-20">
+          {METRICS.map((metric, i) => (
+            <motion.div
+              key={metric.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="glass-card glass-card-hover p-8 text-center relative overflow-hidden group"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-brand-purple/15 border border-brand-purple/25 flex items-center justify-center text-brand-purple-light mx-auto mb-5 group-hover:scale-110 transition-transform">
+                <metric.icon size={24} />
+              </div>
+              <div
+                className={`text-5xl md:text-6xl font-display font-black bg-gradient-to-r ${metric.accent} bg-clip-text text-transparent mb-2`}
+              >
+                <AnimatedNumber
+                  target={metric.value}
+                  prefix={metric.prefix}
+                  suffix={metric.suffix}
+                />
+              </div>
+              <h3 className="text-xl mb-2">{metric.label}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{metric.sublabel}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Interactive 3D Coverflow Showcase */}
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-8">
+            <h3 className="text-2xl md:text-3xl mb-2">Ecossistema em Ação</h3>
+            <p className="text-sm text-slate-400">
+              Navegue pelos pilares que geram alcance, autoridade e clientes todos os dias
+            </p>
+          </div>
+
+          <div className="relative h-[380px] sm:h-[420px] flex items-center justify-center select-none">
+            {RESULT_SHOWCASE.map((item, idx) => {
+              const total = RESULT_SHOWCASE.length;
+              let offset = idx - activeIndex;
+              if (offset > total / 2) offset -= total;
+              if (offset < -total / 2) offset += total;
+
+              const isCenter = offset === 0;
+              const absOffset = Math.abs(offset);
+              const translateX = offset * 210;
+              const scale = isCenter ? 1 : absOffset === 1 ? 0.8 : 0.65;
+              const opacity = isCenter ? 1 : absOffset === 1 ? 0.55 : 0.2;
+              const zIndex = isCenter ? 30 : absOffset === 1 ? 20 : 10;
+              const blur = isCenter ? 'blur(0px)' : 'blur(2px)';
+
+              return (
+                <motion.div
+                  key={item.id}
+                  onClick={() => setActiveIndex(idx)}
+                  animate={{
+                    x: translateX,
+                    scale,
+                    opacity,
+                  }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                  style={{ zIndex, filter: blur }}
+                  className={`absolute w-[280px] sm:w-[340px] rounded-3xl overflow-hidden border cursor-pointer bg-[#0b0b14] shadow-2xl ${
+                    isCenter
+                      ? 'border-brand-purple shadow-[0_0_40px_rgba(139,92,246,0.3)]'
+                      : 'border-white/10'
+                  }`}
+                >
+                  <div className="relative h-52 overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b14] via-black/20 to-transparent" />
+                    <span className="absolute top-3 left-3 py-1 px-3 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-bold text-brand-purple-light">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <p className="text-2xl font-display font-extrabold gradient-text mb-1">
+                      {item.metric}
+                    </p>
+                    <h4 className="text-lg font-bold text-white mb-1">{item.title}</h4>
+                    <p className="text-xs text-slate-400 leading-relaxed">{item.submetric}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center justify-center gap-4 mt-4">
+            <button
+              onClick={handlePrev}
+              className="w-11 h-11 rounded-full bg-white/5 border border-white/15 hover:border-brand-purple hover:bg-brand-purple/20 flex items-center justify-center text-white transition-all cursor-pointer"
+              aria-label="Anterior"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <div className="flex gap-2">
+              {RESULT_SHOWCASE.map((item, idx) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === activeIndex ? 'w-8 bg-brand-purple' : 'w-2 bg-white/20 hover:bg-white/40'
+                  }`}
+                  aria-label={`Slide ${idx + 1}`}
+                />
+              ))}
+            </div>
+            <button
+              onClick={handleNext}
+              className="w-11 h-11 rounded-full bg-white/5 border border-white/15 hover:border-brand-purple hover:bg-brand-purple/20 flex items-center justify-center text-white transition-all cursor-pointer"
+              aria-label="Próximo"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const AboutSection = () => (
+  <section id="quem-somos" className="py-24 bg-zinc-950/60 border-y border-white/5 relative overflow-hidden">
     <div className="container mx-auto px-6">
-      <div className="flex flex-col md:flex-row gap-16 items-center">
-        <div className="flex-1">
-          <SectionHeading 
+      <div className="flex flex-col lg:flex-row items-center gap-14">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="flex-1 w-full max-w-md"
+        >
+          <div className="relative rounded-3xl overflow-hidden border border-brand-purple/30 bg-gradient-to-b from-brand-purple/15 to-[#090910] p-4 shadow-2xl shadow-brand-purple/15">
+            <img
+              src="/pvs-boneco-sobre.png"
+              alt="Quem Somos - Agência PVS"
+              className="w-full h-auto rounded-2xl object-cover"
+            />
+            <div className="mt-4 p-4 rounded-2xl bg-black/60 border border-white/10 flex items-center justify-between">
+              <div>
+                <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+                  Base Operacional
+                </p>
+                <p className="text-sm font-bold text-white">{BRAND.location}</p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/25">
+                Atendimento Presencial &amp; Online
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="flex-1"
+        >
+          <SectionHeading
             centered={false}
-            title="O problema não é falta de marketing, é falta de estrutura"
-            subtitle="Sem estrutura, não existe crescimento previsível. A maioria das empresas hoje posta sem estratégia e acaba vendo o marketing como custo."
+            badge="Quem Somos"
+            title="Um parceiro estratégico para empresas que querem crescer de verdade"
+            subtitle="A Agência PVS nasceu para resolver um problema comum: empresas boas que não são vistas no digital — ou que postam sem estratégia e acabam vendo marketing como custo."
           />
-          <ul className="space-y-4 mb-10">
+
+          <p className="text-slate-300 leading-relaxed mb-8">
+            Cuidamos de todo o ecossistema da sua marca: da captação presencial de foto, vídeo e
+            drone à criação de roteiros, gestão de Instagram, desenvolvimento de sites profissionais e
+            campanhas de tráfego pago no Meta e Google Ads.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-3.5 mb-9">
+            {DIFFERENTIATORS.map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10"
+              >
+                <CheckCircle2 className="text-brand-purple-light flex-shrink-0" size={18} />
+                <span className="text-sm font-medium text-slate-200">{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href={BRAND.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary inline-flex"
+          >
+            Quero um time cuidando do meu marketing <ArrowRight size={18} />
+          </a>
+        </motion.div>
+      </div>
+    </div>
+  </section>
+);
+
+const ServicesSection = () => {
+  const [selectedId, setSelectedId] = useState(SERVICES[0].id);
+  const activeService = SERVICES.find((s) => s.id === selectedId) || SERVICES[0];
+
+  return (
+    <section id="servicos" className="py-24 relative">
+      <div className="purple-glow bottom-0 right-0 opacity-30" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <SectionHeading
+          badge="O Que Fazemos"
+          title="Tudo que sua empresa precisa em um único ecossistema"
+          subtitle="Selecione cada serviço abaixo para explorar como estruturamos sua presença digital do zero à escala."
+        />
+
+        {/* Quick Select Tabs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-10">
+          {SERVICES.map((service) => {
+            const isSelected = service.id === selectedId;
+            return (
+              <button
+                key={service.id}
+                onClick={() => setSelectedId(service.id)}
+                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-3.5 ${
+                  isSelected
+                    ? 'bg-brand-purple/15 border-brand-purple shadow-[0_0_24px_rgba(139,92,246,0.2)]'
+                    : 'bg-white/[0.03] border-white/10 hover:border-white/25 hover:bg-white/[0.05]'
+                }`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${service.bg} ${service.color}`}
+                >
+                  <service.icon size={22} />
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    {service.badge}
+                  </p>
+                  <p className="text-sm sm:text-base font-bold text-white">{service.shortTitle}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Interactive Detail Panel */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeService.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.25 }}
+            className="glass-card p-6 sm:p-10 border-brand-purple/25"
+          >
+            <div className="flex flex-col lg:flex-row items-center gap-10">
+              <div className="flex-1">
+                <span className="inline-block py-1 px-3 rounded-full bg-brand-purple/15 text-brand-purple-light text-xs font-bold uppercase tracking-wider mb-4">
+                  {activeService.badge}
+                </span>
+                <h3 className="text-2xl sm:text-4xl mb-4">{activeService.title}</h3>
+                <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                  {activeService.description}
+                </p>
+
+                <ul className="space-y-3 mb-8">
+                  {activeService.deliverables.map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-slate-200 text-sm sm:text-base">
+                      <CheckCircle2 className="text-emerald-400 flex-shrink-0" size={18} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={BRAND.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary inline-flex"
+                >
+                  {activeService.cta} <ArrowRight size={18} />
+                </a>
+              </div>
+
+              <div className="flex-1 w-full">
+                <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+                  <img
+                    src={activeService.image}
+                    alt={activeService.title}
+                    className="w-full aspect-video object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+};
+
+const MethodAndProblemSection = () => (
+  <section id="metodo" className="py-24 bg-zinc-950/70 border-y border-white/5">
+    <div className="container mx-auto px-6">
+      {/* Problem vs Growth Graph */}
+      <div className="flex flex-col lg:flex-row gap-14 items-center mb-24">
+        <div className="flex-1">
+          <SectionHeading
+            centered={false}
+            badge="Diagnóstico"
+            title="O problema não é falta de marketing, é falta de estrutura"
+            subtitle="Sem um sistema conectado, a empresa posta sem constância, não aparece no Google e depende apenas de indicações."
+          />
+          <ul className="space-y-3.5 mb-8">
             {[
-              "Posta sem estratégia e constância",
-              "Não tem identidade visual clara",
-              "Não aparece no Google",
-              "Não gera leads com consistência",
-              "Depende apenas de indicações"
-            ].map((item, i) => (
-              <li key={i} className="flex items-center gap-3 text-slate-300">
-                <X className="text-red-500" size={20} />
+              'Posta sem estratégia ou roteiro comercial',
+              'Não tem identidade visual que passe autoridade',
+              'Não aparece quando o cliente pesquisa no Google',
+              'Depende de indicações e não gera demanda previsível',
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-3 text-slate-300">
+                <X className="text-red-400 flex-shrink-0" size={18} />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <a href="https://wa.me/5511915589705" className="btn-secondary inline-flex">Quero organizar meu marketing!</a>
+          <a
+            href={BRAND.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary inline-flex"
+          >
+            Quero organizar meu marketing <ArrowRight size={16} />
+          </a>
         </div>
-        <div className="flex-1">
-          <div className="glass-card p-8 h-full flex flex-col justify-center border-brand-purple/20">
+
+        <div className="flex-1 w-full">
+          <div className="glass-card p-8 border-brand-purple/25">
+            <div className="flex items-center justify-between mb-6">
+              <span className="text-sm font-bold text-white">Previsibilidade de Crescimento</span>
+              <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">
+                + Retorno Composto
+              </span>
+            </div>
+
             <div className="mb-6 flex justify-between items-end h-48 w-full relative">
-              <div className="absolute inset-0 flex flex-col justify-between opacity-5">
-                <div className="border-t border-white w-full"></div>
-                <div className="border-t border-white w-full"></div>
-                <div className="border-t border-white w-full"></div>
-                <div className="border-t border-white w-full"></div>
+              <div className="absolute inset-0 flex flex-col justify-between opacity-10">
+                <div className="border-t border-white w-full" />
+                <div className="border-t border-white w-full" />
+                <div className="border-t border-white w-full" />
+                <div className="border-t border-white w-full" />
               </div>
-              
+
               <svg viewBox="0 0 200 100" className="w-full h-full overflow-visible">
-                <path 
-                  d="M0 85 L20 88 L40 82 L60 85 L80 78 L100 90 L120 82 L140 88 L160 80 L180 85 L200 88" 
-                  fill="none" 
-                  stroke="#ef4444" 
-                  strokeWidth="2" 
-                  strokeDasharray="4" 
+                <path
+                  d="M0 85 L20 88 L40 82 L60 85 L80 78 L100 90 L120 82 L140 88 L160 80 L180 85 L200 88"
+                  fill="none"
+                  stroke="#ef4444"
+                  strokeWidth="2"
+                  strokeDasharray="4"
                 />
-                <motion.path 
+                <motion.path
                   initial={{ pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 2, ease: "easeOut" }}
-                  d="M0 85 Q 50 85, 100 60 T 200 10" 
-                  fill="none" 
-                  stroke="#8b5cf6" 
-                  strokeWidth="4" 
-                  strokeLinecap="round" 
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 1.8, ease: 'easeOut' }}
+                  d="M0 85 Q 50 85, 100 58 T 200 10"
+                  fill="none"
+                  stroke="#8b5cf6"
+                  strokeWidth="4"
+                  strokeLinecap="round"
                 />
-                <motion.circle 
+                <motion.circle
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
-                  transition={{ delay: 1.8 }}
-                  cx="200" cy="10" r="4" fill="#8b5cf6" 
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.6 }}
+                  cx="200"
+                  cy="10"
+                  r="4.5"
+                  fill="#d946ef"
                 />
               </svg>
             </div>
-            <div className="flex justify-between text-[10px] text-slate-500 uppercase font-bold tracking-wider">
-              <span className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-red-500"></div> Sem Estrutura</span>
-              <span className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-brand-purple"></div> Crescimento com PVS</span>
+
+            <div className="flex justify-between text-xs text-slate-400 font-semibold">
+              <span className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500" /> Sem Estrutura
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-purple" /> Crescimento com PVS
+              </span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-);
 
-const ServicesSection = () => (
-  <section id="servicos" className="py-24 relative">
-    <div className="container mx-auto px-6">
-      <SectionHeading 
-        title="Tudo que sua empresa precisa para crescer no digital"
-        subtitle="Nós cuidamos de todas as etapas da sua presença digital, conectando tudo em um único ecossistema de vendas."
+      {/* 4-Step Method */}
+      <SectionHeading
+        badge="Nosso Método"
+        title="Você não precisa fazer tudo de uma vez, mas precisa começar certo"
+        subtitle="Evoluímos etapa por etapa respeitando o momento do seu negócio."
       />
-      
+
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {SERVICES.map((service, i) => (
-          <motion.div 
-            key={i}
-            whileHover={{ y: -10 }}
-            className="glass-card p-8 group hover:border-brand-purple/50 transition-all"
+        {METHOD_STEPS.map((step, i) => (
+          <motion.div
+            key={step.step}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="glass-card glass-card-hover p-7 flex flex-col justify-between"
           >
-            <div className={`w-14 h-14 ${service.bg} ${service.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-              <service.icon size={28} />
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-brand-purple/15 border border-brand-purple/40 flex items-center justify-center text-brand-purple-light font-display font-black text-lg">
+                  {step.step}
+                </div>
+                <step.icon size={22} className="text-slate-500" />
+              </div>
+              <h3 className="text-xl mb-3">{step.title}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed mb-6">{step.description}</p>
             </div>
-            <h3 className="text-xl mb-4">{service.title}</h3>
-            <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              {service.description}
-            </p>
-            <a href="https://wa.me/5511915589705" className="text-brand-purple font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
-              Saiba mais! <ArrowRight size={16} />
-            </a>
+
+            <div className="flex flex-wrap gap-2">
+              {step.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </motion.div>
         ))}
       </div>
@@ -273,76 +811,22 @@ const ServicesSection = () => (
   </section>
 );
 
-const MethodSection = () => (
-  <section id="metodo" className="py-24 bg-zinc-950">
-    <div className="container mx-auto px-6">
-      <SectionHeading 
-        title="Você não precisa fazer tudo agora, mas precisa começar certo"
-        subtitle="Nosso método funciona em etapas, respeitando o momento da sua empresa e garantindo evolução segura."
-      />
-
-      <div className="relative">
-        <div className="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-white/5 -translate-y-1/2 z-0" />
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
-          {METHOD_STEPS.map((step, i) => (
-            <div key={i} className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 bg-black border-2 border-brand-purple rounded-full flex items-center justify-center text-brand-purple font-black text-xl mb-6 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-                {step.step}
-              </div>
-              <h3 className="text-xl mb-4">{step.title}</h3>
-              <p className="text-slate-400 text-sm">{step.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-const ServiceDetail = ({ title, description, image, reversed = false, cta, isPrimaryCTA = false, centered = false }: { title: string, description: string, image: string, reversed?: boolean, cta: string, isPrimaryCTA?: boolean, centered?: boolean }) => (
-  <section className="py-20 overflow-hidden">
-    <div className="container mx-auto px-6">
-      <div className={`flex flex-col ${reversed ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-16`}>
-        <motion.div 
-          initial={{ opacity: 0, x: reversed ? 50 : -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className={`flex-1 ${centered ? 'text-center flex flex-col items-center' : ''}`}
-        >
-          <h2 className={`text-3xl md:text-4xl mb-6 ${centered ? 'mx-auto' : ''}`}>{title}</h2>
-          <p className="text-lg text-slate-400 mb-8 leading-relaxed">{description}</p>
-          <a href="https://wa.me/5511915589705" className={isPrimaryCTA ? "btn-primary" : "btn-secondary"}>{cta}</a>
-        </motion.div>
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="flex-1 relative"
-        >
-          <div className="purple-glow opacity-20 scale-150" />
-          {/* VIBE MODE: IMAGES FOR THIS SECTION ARE PASSED VIA PROPS IN THE MAIN APP COMPONENT BELOW */}
-          <img 
-            src={image} 
-            alt={title} 
-            className="rounded-2xl border border-white/10 shadow-2xl w-full aspect-video object-cover"
-            referrerPolicy="no-referrer"
-          />
-        </motion.div>
-      </div>
-    </div>
-  </section>
-);
-
-const FAQItem = ({ question, answer }: { question: string, answer: string, key?: string | number }) => {
+const FAQItem = ({ question, answer }: { question: string; answer: string }) => {
   const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div className="border-b border-white/10">
-      <button 
+    <div className="glass-card px-6 border-white/10 hover:border-brand-purple/30 transition-colors">
+      <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 flex justify-between items-center text-left hover:text-brand-purple transition-colors"
+        className="w-full py-5 flex justify-between items-center text-left gap-4 cursor-pointer"
       >
-        <span className="text-lg font-medium">{question}</span>
-        <ChevronDown className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        <span className="text-base sm:text-lg font-semibold text-white">{question}</span>
+        <ChevronDown
+          size={20}
+          className={`text-brand-purple-light flex-shrink-0 transition-transform duration-300 ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+        />
       </button>
       <AnimatePresence>
         {isOpen && (
@@ -352,7 +836,7 @@ const FAQItem = ({ question, answer }: { question: string, answer: string, key?:
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <p className="pb-6 text-slate-400 leading-relaxed">{answer}</p>
+            <p className="pb-5 text-sm sm:text-base text-slate-400 leading-relaxed">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -360,42 +844,174 @@ const FAQItem = ({ question, answer }: { question: string, answer: string, key?:
   );
 };
 
+const FAQSection = () => (
+  <section id="faq" className="py-24">
+    <div className="container mx-auto px-6 max-w-4xl">
+      <SectionHeading
+        badge="Dúvidas"
+        title="Perguntas Frequentes"
+        subtitle="Tudo o que você precisa saber antes de começar com a Agência PVS."
+      />
+      <div className="space-y-4">
+        {FAQS.map((faq) => (
+          <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const FinalCTA = () => (
+  <section className="py-24 relative overflow-hidden">
+    <div className="purple-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-45" />
+    <div className="container mx-auto px-6 relative z-10">
+      <div className="glass-card border-brand-purple/30 p-10 sm:p-16 text-center max-w-4xl mx-auto">
+        <span className="inline-block py-1 px-4 rounded-full bg-brand-purple/15 text-brand-purple-light text-xs font-bold uppercase tracking-widest mb-5">
+          Próximo Passo
+        </span>
+        <h2 className="text-3xl sm:text-5xl mb-5 leading-tight">
+          Pronto para levar sua empresa para o próximo nível?
+        </h2>
+        <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-9">
+          Conte como os clientes chegam até você hoje e receba um plano sob medida para estruturar
+          seu marketing e gerar mais vendas.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href={BRAND.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary text-base sm:text-lg px-9 py-4"
+          >
+            Falar com a equipe no WhatsApp <ArrowRight size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const Footer = () => (
-  <footer className="bg-black pt-20 pb-10 border-t border-white/10">
+  <footer className="bg-black/90 pt-16 pb-10 border-t border-white/10">
     <div className="container mx-auto px-6">
-      <div className="grid md:grid-cols-4 gap-12 mb-16">
-        <div className="col-span-2">
-          <div className="flex items-center gap-2 mb-6">
-            <span className="font-display font-extrabold text-2xl tracking-tighter text-brand-purple">PVS</span>
+      <div className="grid md:grid-cols-4 gap-10 mb-14">
+        <div className="md:col-span-2">
+          <div className="flex items-center gap-2.5 mb-4">
+            <span className="font-display font-black text-2xl tracking-tighter gradient-text">
+              PVS
+            </span>
+            <span className="text-xs uppercase tracking-[0.2em] text-slate-400">
+              Marketing Estratégico
+            </span>
           </div>
-          <p className="text-slate-400 max-w-sm mb-8">
-            Transformamos sua presença digital em uma máquina de vendas com estratégia, design e tráfego pago.
+          <p className="text-slate-400 max-w-sm mb-6 text-sm leading-relaxed">
+            Transformamos a presença digital da sua empresa em um sistema de autoridade, alcance e
+            geração de oportunidades.
           </p>
-          <div className="flex gap-4">
-            <a href="https://www.instagram.com/agenciapvs/" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-purple transition-colors"><Instagram size={20} /></a>
+          <div className="flex gap-3">
+            <a
+              href={BRAND.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-purple hover:border-brand-purple transition-all"
+              aria-label="Instagram Agência PVS"
+            >
+              <Instagram size={18} />
+            </a>
+            <a
+              href={`mailto:${BRAND.email}`}
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-purple hover:border-brand-purple transition-all"
+              aria-label="Email Agência PVS"
+            >
+              <Mail size={18} />
+            </a>
+            <a
+              href={BRAND.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-emerald-500 hover:border-emerald-500 transition-all"
+              aria-label="WhatsApp Agência PVS"
+            >
+              <MessageCircle size={18} />
+            </a>
           </div>
         </div>
-        
+
         <div>
-          <h4 className="text-lg mb-6">Links Rápidos</h4>
-          <ul className="space-y-4 text-slate-400">
-            <li><a href="#servicos" className="hover:text-white transition-colors">Serviços</a></li>
-            <li><a href="#metodo" className="hover:text-white transition-colors">Nosso Método</a></li>
-            <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
+          <h4 className="text-base font-bold mb-5">Navegação</h4>
+          <ul className="space-y-3 text-sm text-slate-400">
+            <li>
+              <a href="#resultados" className="hover:text-white transition-colors">
+                Resultados Reais
+              </a>
+            </li>
+            <li>
+              <a href="#quem-somos" className="hover:text-white transition-colors">
+                Quem Somos
+              </a>
+            </li>
+            <li>
+              <a href="#servicos" className="hover:text-white transition-colors">
+                O Que Fazemos
+              </a>
+            </li>
+            <li>
+              <a href="#metodo" className="hover:text-white transition-colors">
+                Nosso Método
+              </a>
+            </li>
+            <li>
+              <a href="#faq" className="hover:text-white transition-colors">
+                FAQ
+              </a>
+            </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-lg mb-6">Contato</h4>
-          <ul className="space-y-4 text-slate-400">
-            <li className="flex items-center gap-3"><MessageCircle size={18} className="text-brand-purple" /> (11) 91558-9705</li>
-            <li className="flex items-center gap-3"><Phone size={18} className="text-brand-purple" /> Atibaia, SP</li>
+          <h4 className="text-base font-bold mb-5">Contato</h4>
+          <ul className="space-y-3.5 text-sm text-slate-400">
+            <li className="flex items-center gap-2.5">
+              <MessageCircle size={16} className="text-brand-purple-light flex-shrink-0" />
+              <a
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                {BRAND.phoneDisplay}
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Instagram size={16} className="text-brand-purple-light flex-shrink-0" />
+              <a
+                href={BRAND.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                {BRAND.instagramHandle}
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Mail size={16} className="text-brand-purple-light flex-shrink-0" />
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="hover:text-white transition-colors break-all"
+              >
+                {BRAND.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <MapPin size={16} className="text-brand-purple-light flex-shrink-0" />
+              <span>{BRAND.location}</span>
+            </li>
           </ul>
         </div>
       </div>
-      
-      <div className="pt-10 border-t border-white/5 text-center text-slate-500 text-sm">
-        <p>© 2026 Agência PVS Marketing Estratégico. Todos os direitos reservados.</p>
+
+      <div className="pt-8 border-t border-white/5 text-center text-slate-500 text-xs">
+        <p>© {new Date().getFullYear()} Agência PVS Marketing Estratégico. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
@@ -403,165 +1019,36 @@ const Footer = () => (
 
 const WhatsAppFloatingButton = () => (
   <motion.a
-    href="https://wa.me/5511915589705"
+    href={BRAND.whatsappUrl}
     target="_blank"
     rel="noopener noreferrer"
     initial={{ opacity: 0, scale: 0.5 }}
     animate={{ opacity: 1, scale: 1 }}
     whileHover={{ scale: 1.1 }}
-    whileTap={{ scale: 0.9 }}
-    className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-gradient-to-br from-[#5ff034] to-[#25d366] text-white rounded-full shadow-[0_4px_15px_rgba(37,211,102,0.4)] flex items-center justify-center hover:shadow-[0_8px_25px_rgba(37,211,102,0.6)] transition-all"
+    whileTap={{ scale: 0.92 }}
+    className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-[#5ff034] to-[#25d366] text-white rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] flex items-center justify-center hover:shadow-[0_8px_28px_rgba(37,211,102,0.65)] transition-all"
     aria-label="Falar no WhatsApp"
   >
-    <svg 
-      viewBox="0 0 24 24" 
-      className="w-10 h-10 text-white" 
-      fill="currentColor"
-    >
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    <svg viewBox="0 0 24 24" className="w-8 h-8 text-white" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
     </svg>
   </motion.a>
 );
 
 export default function App() {
-  useEffect(() => {
-    document.title = "Agência PVS - Marketing Estratégico";
-  }, []);
-
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#111111] text-[#FAF9F6]/90">
       <Navbar />
       <Hero />
-      <WhatsAppFloatingButton />
-      
-      <section className="py-12 border-y border-white/5 bg-white/[0.02] overflow-hidden">
-        <div className="flex">
-          <motion.div 
-            animate={{ x: [0, -1000] }}
-            transition={{ 
-              duration: 20, 
-              repeat: Infinity, 
-              ease: "linear" 
-            }}
-            className="flex gap-12 md:gap-20 items-center whitespace-nowrap px-6"
-          >
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="flex gap-12 md:gap-20 items-center opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-                <div className="h-[115px] w-[115px] flex items-center justify-center flex-shrink-0">
-                  <img src="/construforti.jpeg" alt="Construforti" className="max-h-full max-w-full object-contain" />
-                </div>
-                <div className="h-[115px] w-[115px] flex items-center justify-center flex-shrink-0">
-                  <img src="/fergus.jpeg" alt="Fergus" className="max-h-full max-w-full object-contain" />
-                </div>
-                <div className="h-[115px] w-[115px] flex items-center justify-center flex-shrink-0">
-                  <img src="/jms.jpeg" alt="JMS" className="max-h-full max-w-full object-contain" />
-                </div>
-                <div className="h-[115px] w-[115px] flex items-center justify-center flex-shrink-0">
-                  <img src="/moreira.jpeg" alt="Moreira" className="max-h-full max-w-full object-contain" />
-                </div>
-                <div className="h-[115px] w-[115px] flex items-center justify-center flex-shrink-0">
-                  <img src="/morumbi.jpeg" alt="Morumbi" className="max-h-full max-w-full object-contain" />
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center gap-16">
-            <div className="flex-1">
-              <SectionHeading 
-                centered={false}
-                title="Uma agência completa para empresas que querem crescer de verdade"
-                subtitle="Nós não somos apenas uma agência de posts. Somos um parceiro estratégico que cuida de toda a presença digital da sua empresa."
-              />
-              <p className="text-slate-400 mb-8">
-                Enquanto você foca no seu negócio, nós estruturamos sua imagem no digital, sua comunicação e sua geração de oportunidades.
-              </p>
-              <a href="https://wa.me/5511915589705" className="btn-primary inline-flex">Quero ter um time cuidando disso!</a>
-            </div>
-            <div className="flex-1 flex justify-center items-center gap-6">
-              <div className="glass-card p-8 text-center w-full max-w-[200px] transform -rotate-3 hover:rotate-0 transition-transform duration-500">
-                <div className="text-4xl font-bold text-brand-purple mb-2">+25</div>
-                <p className="text-sm text-slate-400">Clientes Atendidos</p>
-              </div>
-              <div className="glass-card p-8 text-center w-full max-w-[200px] mt-12 transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                <div className="text-4xl font-bold text-brand-purple mb-2">+80</div>
-                <p className="text-sm text-slate-400">projetos entregues</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <ProblemSection />
+      <ClientsMarquee />
+      <ResultsSection />
+      <AboutSection />
       <ServicesSection />
-      <MethodSection />
-
-      <div id="cases">
-        {/* VIBE MODE: CHANGE SERVICE IMAGES HERE */}
-        <ServiceDetail 
-          title="O primeiro passo: posicionar sua empresa no digital"
-          description="O plano de Social Media é o início ideal para quem quer ter presença profissional, postar com estratégia e criar autoridade real."
-          image="/socialmedia.jpeg"
-          cta="Quero começar pelo social media!"
-        />
-
-        <ServiceDetail 
-          title="Captação de Imagens"
-          description="Produções profissionais e drone para elevar o nível da sua marca."
-          image="/dronepvs.jpeg"
-          cta="Saiba mais!"
-        />
-
-        <ServiceDetail 
-          title="Desenvolvimento de Sites"
-          description="O site é o que transforma sua presença digital em autoridade real. Com ele, você passa mais credibilidade e converte visitantes em clientes."
-          image="/sitesresponsivospvs.png"
-          cta="Quero um site profissional!"
-        />
-
-        <ServiceDetail 
-          title="Gestão de Tráfego Pago"
-          description="Campanhas no Instagram, Facebook e Google para gerar alcance e oportunidades."
-          image="/socialmediapvs.jpeg"
-          cta="Saiba mais!"
-        />
-
-        <ServiceDetail 
-          title="A estrutura completa para empresas que querem crescer"
-          description="Social Media + Site Profissional + Tráfego Pago + Google Ads. Um sistema completo trabalhando todos os dias para você, gerando visibilidade e resultados constantes."
-          image="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2000"
-          cta="Quero o plano completo!"
-          isPrimaryCTA
-          centered
-        />
-      </div>
-
-      <section id="faq" className="py-24">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <SectionHeading title="Dúvidas Frequentes" />
-          <div className="mt-8">
-            {FAQS.map((faq, i) => (
-              <FAQItem key={i} question={faq.question} answer={faq.answer} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 relative overflow-hidden">
-        <div className="purple-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30" />
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <h2 className="text-4xl md:text-6xl mb-8">Agora é sua vez de estruturar o marketing da sua empresa</h2>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a href="https://wa.me/5511915589705" className="btn-primary text-lg px-10 py-5">Quero falar com a equipe!</a>
-          </div>
-        </div>
-      </section>
-
+      <MethodAndProblemSection />
+      <FAQSection />
+      <FinalCTA />
       <Footer />
+      <WhatsAppFloatingButton />
     </div>
   );
 }
