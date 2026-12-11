@@ -10,59 +10,63 @@
   --color-brand-purple-dark: #32093b;
   --color-brand-black: #111111;
   --color-brand-offwhite: #FAF9F6;
-  --color-brand-purple-glow: rgba(173, 7, 215, 0.24);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #111111;
+    background-color: #FAF9F6;
   }
 
   body {
-    @apply bg-[#111111] text-[#FAF9F6]/85 font-sans antialiased selection:bg-[#ad07d7]/40 selection:text-[#FAF9F6] overflow-x-hidden;
+    @apply bg-[#FAF9F6] text-[#111111] font-sans antialiased selection:bg-[#ad07d7]/20 selection:text-[#32093b] overflow-x-hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight text-[#FAF9F6];
+    @apply font-display font-bold tracking-tight text-[#111111];
   }
 }
 
-.bg-grid {
-  background-size: 48px 48px;
+.bg-grid-light {
+  background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(250, 249, 246, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(250, 249, 246, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
 }
 
-.purple-glow {
-  position: absolute;
-  width: 42vw;
-  height: 42vw;
-  max-width: 640px;
-  max-height: 640px;
-  background: radial-gradient(circle, var(--color-brand-purple-glow) 0%, rgba(50, 9, 59, 0.15) 45%, transparent 72%);
-  filter: blur(72px);
-  z-index: 0;
-  pointer-events: none;
+.card-white {
+  @apply bg-white border border-black/10 rounded-2xl shadow-[0_4px_20px_rgba(17,17,17,0.03)] transition-all duration-300;
 }
 
-.gradient-text {
-  @apply bg-gradient-to-r from-[#d946ef] via-[#ad07d7] to-[#FAF9F6] bg-clip-text text-transparent;
+.card-white-hover {
+  @apply hover:border-[#ad07d7]/50 hover:shadow-[0_12px_32px_rgba(173,7,215,0.1)];
 }
 
-.glass-card {
-  @apply bg-[#18101c]/80 border border-[#FAF9F6]/10 backdrop-blur-xl rounded-2xl transition-all duration-300;
+.story-ring-active {
+  background: linear-gradient(135deg, #ad07d7 0%, #32093b 100%);
+  padding: 3px;
+  border-radius: 9999px;
 }
 
-.glass-card-hover {
-  @apply hover:border-[#ad07d7]/60 hover:bg-[#32093b]/35 hover:shadow-[0_0_32px_rgba(173,7,215,0.22)];
+.story-ring-idle {
+  background: #e5e2dc;
+  padding: 3px;
+  border-radius: 9999px;
 }
 
 .btn-primary {
-  @apply px-7 py-3.5 bg-gradient-to-r from-[#ad07d7] to-[#6b0586] hover:from-[#c026d3] hover:to-[#ad07d7] text-[#FAF9F6] font-bold rounded-full transition-all duration-300 transform hover:-translate-y-0.5 shadow-[0_0_24px_rgba(173,7,215,0.4)] hover:shadow-[0_0_38px_rgba(173,7,215,0.65)] flex items-center justify-center gap-2 cursor-pointer;
+  @apply px-7 py-3.5 bg-[#ad07d7] hover:bg-[#32093b] text-white font-bold rounded-full transition-all duration-300 shadow-[0_8px_24px_rgba(173,7,215,0.28)] hover:shadow-[0_10px_30px_rgba(50,9,59,0.35)] flex items-center justify-center gap-2 cursor-pointer;
 }
 
 .btn-secondary {
-  @apply px-7 py-3.5 bg-[#FAF9F6]/[0.06] hover:bg-[#32093b]/60 text-[#FAF9F6] font-semibold rounded-full transition-all duration-300 border border-[#FAF9F6]/15 hover:border-[#ad07d7]/50 flex items-center justify-center gap-2 cursor-pointer;
+  @apply px-7 py-3.5 bg-white hover:bg-[#FAF9F6] text-[#111111] font-semibold rounded-full transition-all duration-300 border border-black/15 hover:border-[#ad07d7]/50 flex items-center justify-center gap-2 cursor-pointer;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

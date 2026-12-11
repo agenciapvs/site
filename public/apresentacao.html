@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agência PVS | Apresentação Interativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Montserrat', 'sans-serif'],
+              display: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              pvs: {
+                purple: '#ad07d7',
+                plum: '#32093b',
+                black: '#111111',
+                offwhite: '#FAF9F6',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf9f6;
+        color: #111111;
+      }
+      .story-ring {
+        background: linear-gradient(135deg, #ad07d7 0%, #32093b 100%);
+        padding: 3px;
+        border-radius: 9999px;
+      }
+      .story-ring-muted {
+        background: #e5e2dc;
+        padding: 3px;
+        border-radius: 9999px;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-pvs-purple/20 selection:text-pvs-plum">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-40 bg-pvs-offwhite/90 backdrop-blur-md border-b border-black/10">
+      <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="font-display font-extrabold text-xl tracking-tight text-pvs-black">
+            AGÊNCIA <span class="text-pvs-purple">PVS</span>
+          </span>
+          <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.18em] text-black/45 border-l border-black/15 pl-3">
+            Marketing &amp; Comercial
+          </span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-black/65">
+          <a href="#casos" class="hover:text-pvs-purple transition-colors">Casos Reais</a>
+          <a href="#solucoes" class="hover:text-pvs-purple transition-colors">Soluções</a>
+          <a href="#diagnostico" class="hover:text-pvs-purple transition-colors">Diagnóstico</a>
+        </nav>
+
+        <a
+          href="https://wa.me/5511915589705?text=Ol%C3%A1!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20da%20Ag%C3%AAncia%20PVS%20e%20quero%20agendar%20meu%20diagn%C3%B3stico."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-full bg-pvs-purple hover:bg-pvs-plum text-white text-xs sm:text-sm font-bold transition-colors"
+        >
+          Agendar Reunião
+        </a>
+      </div>
+    </header>
+
+    <!-- Compact Light Hero -->
+    <section class="max-w-6xl mx-auto px-5 pt-12 pb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-pvs-purple mb-3">
+            Marketing · Automação · Comercial · CRM
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1] text-pvs-black">
+            Posicionamento que atrai. <span class="text-pvs-purple">Estrutura que converte.</span>
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-6 sm:gap-8 bg-white border border-black/10 rounded-2xl px-6 py-4 shadow-sm">
+          <div>
+            <p class="font-display text-2xl font-extrabold text-pvs-purple">+10M</p>
+            <p class="text-[11px] text-black/55 font-medium">Visualizações</p>
+          </div>
+          <div class="h-8 w-px bg-black/10"></div>
+          <div>
+            <p class="font-display text-2xl font-extrabold text-pvs-black">+36</p>
+            <p class="text-[11px] text-black/55 font-medium">Clientes</p>
+          </div>
+          <div class="h-8 w-px bg-black/10"></div>
+          <div>
+            <p class="font-display text-2xl font-extrabold text-pvs-black">+267</p>
+            <p class="text-[11px] text-black/55 font-medium">Projetos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stories: Casos Reais -->
+    <section id="casos" class="max-w-6xl mx-auto px-5 py-8">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-pvs-black">
+            Casos Reais
+          </h2>
+          <p class="text-xs sm:text-sm text-black/55">
+            Toque em um cliente para ver perfil, entregas e resultados em formato Story
+          </p>
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+          <button
+            onclick="prevStory()"
+            class="w-9 h-9 rounded-full bg-white border border-black/10 hover:border-pvs-purple flex items-center justify-center text-pvs-black transition-colors cursor-pointer"
+            aria-label="Story anterior"
+          >
+            ←
+          </button>
+          <button
+            onclick="nextStory()"
+            class="w-9 h-9 rounded-full bg-white border border-black/10 hover:border-pvs-purple flex items-center justify-center text-pvs-black transition-colors cursor-pointer"
+            aria-label="Próximo story"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Story Rings Strip -->
+      <div id="story-rings" class="flex gap-4 overflow-x-auto no-scrollbar pb-4"></div>
+
+      <!-- Active Story Viewer -->
+      <div class="mt-4 bg-white border border-black/10 rounded-3xl p-5 sm:p-8 shadow-sm">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <!-- 9:16 Story Frame -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[300px] aspect-[9/16] rounded-[28px] overflow-hidden bg-pvs-black text-white shadow-xl border-4 border-pvs-black">
+              <!-- Progress Bars -->
+              <div id="story-progress" class="absolute top-3 left-3 right-3 z-20 flex gap-1"></div>
+
+              <!-- Story Header -->
+              <div class="absolute top-6 left-3 right-3 z-20 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <img
+                    id="story-avatar"
+                    src=""
+                    alt=""
+                    class="w-8 h-8 rounded-full object-cover bg-white border border-white/30"
+                  />
+                  <div>
+                    <p id="story-name" class="text-xs font-bold leading-tight"></p>
+                    <p id="story-handle" class="text-[10px] text-white/75"></p>
+                  </div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-pvs-purple font-semibold">
+                  Case PVS
+                </span>
+              </div>
+
+              <!-- Story Visual -->
+              <img
+                id="story-image"
+                src=""
+                alt=""
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/60"></div>
+
+              <!-- Bottom Overlay -->
+              <div class="absolute bottom-4 left-4 right-4 z-20">
+                <p id="story-metric" class="font-display text-xl font-extrabold text-white mb-1"></p>
+                <p id="story-caption" class="text-xs text-white/85 leading-snug"></p>
+              </div>
+
+              <!-- Tap Zones -->
+              <button
+                onclick="prevStory()"
+                class="absolute inset-y-12 left-0 w-1/3 z-10 cursor-pointer"
+                aria-label="Anterior"
+              ></button>
+              <button
+                onclick="nextStory()"
+                class="absolute inset-y-12 right-0 w-1/3 z-10 cursor-pointer"
+                aria-label="Próximo"
+              ></button>
+            </div>
+          </div>
+
+          <!-- Client Summary (Minimal Text) -->
+          <div class="md:col-span-7">
+            <span
+              id="detail-segment"
+              class="inline-block py-1 px-3 rounded-full bg-pvs-purple/10 text-pvs-purple text-xs font-bold uppercase tracking-wider mb-3"
+            ></span>
+            <h3 id="detail-title" class="font-display text-2xl sm:text-3xl font-bold text-pvs-black mb-3"></h3>
+            <p id="detail-summary" class="text-sm sm:text-base text-black/70 mb-6 max-w-xl"></p>
+
+            <div class="mb-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-black/45 mb-2.5">
+                O que foi implementado
+              </p>
+              <div id="detail-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-black/10">
+              <button
+                onclick="prevStory()"
+                class="px-4 py-2 rounded-full bg-pvs-offwhite border border-black/10 hover:border-pvs-purple text-xs font-bold cursor-pointer"
+              >
+                ← Anterior
+              </button>
+              <button
+                onclick="nextStory()"
+                class="px-4 py-2 rounded-full bg-pvs-purple text-white text-xs font-bold hover:bg-pvs-plum transition-colors cursor-pointer"
+              >
+                Próximo Case →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Solutions Tabs (Minimal Text) -->
+    <section id="solucoes" class="max-w-6xl mx-auto px-5 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-pvs-black">O Que Fazemos</h2>
+          <p class="text-xs sm:text-sm text-black/55">Escolha a frente para visualizar</p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-full bg-white border border-black/10">
+          <button
+            id="tab-mkt"
+            onclick="switchTab('mkt')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pvs-purple text-white transition-all cursor-pointer"
+          >
+            Marketing &amp; Mídia
+          </button>
+          <button
+            id="tab-com"
+            onclick="switchTab('com')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-black/65 hover:text-pvs-black transition-all cursor-pointer"
+          >
+            Comercial, Automação &amp; CRM
+          </button>
+        </div>
+      </div>
+
+      <div id="solutions-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Clean Diagnostic CTA -->
+    <section id="diagnostico" class="max-w-6xl mx-auto px-5 pt-6 pb-16">
+      <div class="rounded-3xl bg-pvs-plum text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-300 mb-2">
+            Diagnóstico Gratuito
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-3">
+            Agende sua reunião e ganhe um diagnóstico
+          </h2>
+          <p class="text-sm text-white/75">
+            Analisamos seu posicionamento, tráfego e processo comercial em uma conversa direta.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start md:items-end gap-3 flex-shrink-0">
+          <a
+            href="https://wa.me/5511915589705?text=Ol%C3%A1!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20da%20Ag%C3%AAncia%20PVS%20e%20quero%20agendar%20minha%20reuni%C3%A3o%20para%20ganhar%20o%20diagn%C3%B3stico."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-7 py-3.5 rounded-full bg-pvs-purple hover:bg-fuchsia-500 text-white font-bold text-sm transition-colors shadow-lg"
+          >
+            Agendar no WhatsApp →
+          </a>
+          <p class="text-xs text-white/65">
+            (11) 91558-9705 · @agenciapvsmarketing
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const STORIES = [
+        {
+          id: 'moreira',
+          name: 'Moreira Construção',
+          handle: '@agenciapvsmarketing · Case Real',
+          segment: 'Materiais para Construção',
+          avatar: '/moreira.jpeg',
+          image: '/moreira.jpeg',
+          metric: '+5,5M de visualizações',
+          caption: 'Mais de 5,5 milhões de visualizações geradas com estratégia e produção PVS.',
+          summary: 'Case real publicado no @agenciapvsmarketing: posicionamento, produção de conteúdo e distribuição estratégica gerando mais de 5,5 milhões de visualizações.',
+          tags: ['+5,5M Views', 'Produção & Reels', 'Tráfego & Alcance'],
+        },
+        {
+          id: 'jms',
+          name: 'Muros e Lajes JMS',
+          handle: '@agenciapvsmarketing · Case Real',
+          segment: 'Pré-moldados & Lajes',
+          avatar: '/jms.jpeg',
+          image: '/dronepvs.jpeg',
+          metric: '+3M de visualizações',
+          caption: 'Mais de 3 milhões de visualizações geradas em conteúdos e captação em obra.',
+          summary: 'Case real publicado no @agenciapvsmarketing: captação presencial e estratégia de conteúdo alcançando mais de 3 milhões de visualizações.',
+          tags: ['+3M Views', 'Captação & Drone', 'Reels'],
+        },
+        {
+          id: 'construforti',
+          name: 'Construforti',
+          handle: '@construfortiatibaia',
+          segment: 'Materiais para Construção',
+          avatar: '/construforti.jpeg',
+          image: '/cases/construforti-criativo.png',
+          metric: 'Posicionamento & Demanda',
+          caption: 'Conteúdo estratégico + anúncios locais para geração de orçamentos.',
+          summary: 'Estruturação de presença digital, criativos de alta conversão e campanhas segmentadas na região.',
+          tags: ['Social Media', 'Tráfego Pago', 'Criativos', 'Atibaia'],
+        },
+        {
+          id: 'morumbi',
+          name: 'Morumbi',
+          handle: '@morumbicasaeconstrucao',
+          segment: 'Casa & Construção',
+          avatar: '/morumbi.jpeg',
+          image: '/cases/morumbi-criativo.png',
+          metric: 'Alcance Regional',
+          caption: 'Campanhas contínuas e criativos focados em giro de estoque e loja física.',
+          summary: 'Comunicação visual padronizada, produção de conteúdo e mídia paga para atrair clientes às unidades.',
+          tags: ['Social Media', 'Design Estratégico', 'Meta Ads'],
+        },
+        {
+          id: 'autocenter',
+          name: 'Auto Center',
+          handle: '@autocenter',
+          segment: 'Automotivo',
+          avatar: '/socialmediapvs.jpeg',
+          image: '/socialmediapvs.jpeg',
+          metric: 'Agendamentos via WhatsApp',
+          caption: 'Anúncios locais + atendimento ágil para serviços automotivos.',
+          summary: 'Captação de clientes na região com foco em serviços recorrentes e agendamento rápido.',
+          tags: ['Tráfego Local', 'Social Media', 'WhatsApp'],
+        },
+        {
+          id: 'casadamamis',
+          name: 'Casa da Mamis',
+          handle: '@casadamamis',
+          segment: 'Alimentação & Rotisserie',
+          avatar: '/cases/casadamamis-criativo.png',
+          image: '/cases/casadamamis-criativo.png',
+          metric: 'Pedidos Diários',
+          caption: 'Criativos de alto apetite visual e anúncios geolocalizados.',
+          summary: 'Produção de criativos para feed e campanhas locais voltadas para pedidos no horário de almoço.',
+          tags: ['Criativos', 'Meta Ads Local', 'Social Media'],
+        },
+        {
+          id: 'lubru',
+          name: 'Lubru Odontologia',
+          handle: '@lubruodontologia',
+          segment: 'Odontologia Reabilitadora',
+          avatar: '/cases/lubru-criativo.png',
+          image: '/cases/lubru-criativo.png',
+          metric: 'Captação de Pacientes',
+          caption: 'Posicionamento médico-odontológico com foco em implantes e reabilitação.',
+          summary: 'Comunicação clara que educa o paciente e gera agendamentos qualificados de avaliação.',
+          tags: ['Social Media', 'Roteiros', 'Tráfego Pago'],
+        },
+        {
+          id: 'ribeiro',
+          name: 'Ribeiro Esquadrias',
+          handle: '@ribeiroesquadrias',
+          segment: 'Esquadrias & Vidros',
+          avatar: '/sitesresponsivospvs.png',
+          image: '/sitesresponsivospvs.png',
+          metric: 'Orçamentos Qualificados',
+          caption: 'Estrutura digital para projetos residenciais e comerciais.',
+          summary: 'Valorização do acabamento e captação de leads interessados em projetos sob medida.',
+          tags: ['Posicionamento', 'Captação', 'Leads'],
+        },
+        {
+          id: 'fergusaluminio',
+          name: 'Fergus Alumínio',
+          handle: '@fergus.ind',
+          segment: 'Serralheria & Alumínio',
+          avatar: '/fergus.jpeg',
+          image: '/socialmedia.jpeg',
+          metric: 'Presença B2B & Varejo',
+          caption: 'Posicionamento digital alinhado à tradição e catálogo técnico.',
+          summary: 'Estruturação de comunicação para serralheiros, parceiros e compradores da linha de alumínio.',
+          tags: ['B2B', 'Social Media', 'Tráfego Pago'],
+        },
+        {
+          id: 'fergusbigornas',
+          name: 'Fergus Bigornas',
+          handle: '@fergus.ind',
+          segment: 'Ferramentas & Cutelaria',
+          avatar: '/fergus.jpeg',
+          image: '/dronepvs.jpeg',
+          metric: 'Alcance Nacional',
+          caption: 'Conteúdo de produto e mídia paga para todo o Brasil.',
+          summary: 'Exposição da fabricação e performance de bigornas profissionais para nicho especializado.',
+          tags: ['Audiovisual', 'Alcance Nacional', 'Performance'],
+        },
+      ];
+
+      const SOLUTIONS = {
+        mkt: [
+          { num: '01', title: 'Social Media & Roteiros', desc: 'Pautas, roteiros de Reels e design estratégico.' },
+          { num: '02', title: 'Captação & Drone', desc: 'Fotos comerciais, vídeos e imagens aéreas 4K.' },
+          { num: '03', title: 'Sites de Conversão', desc: 'Páginas rápidas integradas ao WhatsApp.' },
+          { num: '04', title: 'Tráfego Pago', desc: 'Campanhas no Google Ads e Meta Ads.' },
+        ],
+        com: [
+          { num: '05', title: 'Automação', desc: 'Triagem e follow-up automático no WhatsApp.' },
+          { num: '06', title: 'Estruturação Comercial', desc: 'Funil, scripts e processo de vendas claro.' },
+          { num: '07', title: 'Treinamento de Equipe', desc: 'Capacitação prática para converter mais leads.' },
+          { num: '08', title: 'CRM Próprio', desc: 'Controle total de leads e etapas do funil.' },
+        ],
+      };
+
+      let currentStory = 0;
+
+      function renderStories() {
+        const ringsEl = document.getElementById('story-rings');
+        ringsEl.innerHTML = STORIES.map((s, idx) => {
+          const active = idx === currentStory;
+          return `
+            <button
+              onclick="selectStory(${idx})"
+              class="flex flex-col items-center gap-1.5 flex-shrink-0 w-20 cursor-pointer group"
+            >
+              <div class="${active ? 'story-ring scale-105' : 'story-ring-muted group-hover:opacity-80'} transition-all">
+                <img
+                  src="${s.avatar}"
+                  alt="${s.name}"
+                  class="w-16 h-16 rounded-full object-cover bg-white border-2 border-pvs-offwhite"
+                />
+              </div>
+              <span class="text-[11px] font-semibold text-center leading-tight line-clamp-2 ${active ? 'text-pvs-purple' : 'text-black/70'}">
+                ${s.name}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        const s = STORIES[currentStory];
+        document.getElementById('story-progress').innerHTML = STORIES.map((_, idx) => `
+          <div class="h-1 flex-1 rounded-full ${idx <= currentStory ? 'bg-white' : 'bg-white/30'}"></div>
+        `).join('');
+
+        document.getElementById('story-avatar').src = s.avatar;
+        document.getElementById('story-name').textContent = s.name;
+        document.getElementById('story-handle').textContent = s.handle;
+        document.getElementById('story-image').src = s.image;
+        document.getElementById('story-metric').textContent = s.metric;
+        document.getElementById('story-caption').textContent = s.caption;
+
+        document.getElementById('detail-segment').textContent = s.segment;
+        document.getElementById('detail-title').textContent = s.name;
+        document.getElementById('detail-summary').textContent = s.summary;
+        document.getElementById('detail-tags').innerHTML = s.tags
+          .map(
+            (t) =>
+              `<span class="px-3 py-1 rounded-full bg-pvs-offwhite border border-black/10 text-xs font-semibold text-pvs-black">${t}</span>`
+          )
+          .join('');
+      }
+
+      function selectStory(idx) {
+        currentStory = idx;
+        renderStories();
+      }
+
+      function nextStory() {
+        currentStory = (currentStory + 1) % STORIES.length;
+        renderStories();
+      }
+
+      function prevStory() {
+        currentStory = (currentStory - 1 + STORIES.length) % STORIES.length;
+        renderStories();
+      }
+
+      function switchTab(tab) {
+        const mktBtn = document.getElementById('tab-mkt');
+        const comBtn = document.getElementById('tab-com');
+        if (tab === 'mkt') {
+          mktBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pvs-purple text-white transition-all cursor-pointer';
+          comBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-black/65 hover:text-pvs-black transition-all cursor-pointer';
+        } else {
+          comBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pvs-purple text-white transition-all cursor-pointer';
+          mktBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-black/65 hover:text-pvs-black transition-all cursor-pointer';
+        }
+
+        document.getElementById('solutions-grid').innerHTML = SOLUTIONS[tab]
+          .map(
+            (item) => `
+              <div class="bg-white border border-black/10 hover:border-pvs-purple/60 rounded-2xl p-6 transition-all shadow-sm">
+                <span class="font-display text-xs font-extrabold text-pvs-purple tracking-widest">${item.num}</span>
+                <h3 class="font-display text-lg font-bold text-pvs-black mt-2 mb-1.5">${item.title}</h3>
+                <p class="text-xs sm:text-sm text-black/65 leading-relaxed">${item.desc}</p>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      renderStories();
+      switchTab('mkt');
+    </script>
+  </body>
+</html>

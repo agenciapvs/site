@@ -12,18 +12,14 @@ import {
   Instagram,
   Mail,
   MapPin,
-  TrendingUp,
-  Sparkles,
-  Play,
 } from 'lucide-react';
 import {
   BRAND,
   METRICS,
-  CLIENTS,
-  SERVICES,
-  RESULT_SHOWCASE,
-  METHOD_STEPS,
-  DIFFERENTIATORS,
+  STORY_CASES,
+  MARKETING_SERVICES,
+  COMMERCIAL_SERVICES,
+  FLOW_STAGES,
   FAQS,
 } from './constants';
 
@@ -42,16 +38,14 @@ const AnimatedNumber = ({
 
   useEffect(() => {
     if (!isInView) return;
-    let start = 0;
-    const duration = 1400;
+    const duration = 1200;
     const startTime = performance.now();
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      start = Math.round(eased * target);
-      setCount(start);
+      setCount(Math.round(eased * target));
       if (progress < 1) {
         requestAnimationFrame(tick);
       }
@@ -74,62 +68,62 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { href: '#resultados', label: 'Resultados' },
     { href: '#quem-somos', label: 'Quem Somos' },
+    { href: '#casos', label: 'Casos Reais' },
     { href: '#servicos', label: 'O Que Fazemos' },
-    { href: '#metodo', label: 'Método' },
+    { href: '#fluxo', label: 'Fluxo' },
     { href: '#faq', label: 'FAQ' },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#111111]/90 backdrop-blur-xl py-3.5 border-b border-[#FAF9F6]/10 shadow-lg shadow-black/50'
-          : 'bg-transparent py-5'
+          ? 'bg-[#FAF9F6]/92 backdrop-blur-lg py-3.5 border-b border-black/10 shadow-sm'
+          : 'bg-[#FAF9F6]/80 backdrop-blur-md py-4 border-b border-black/5'
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <a href="#" className="flex items-center gap-2.5 group">
-          <span className="font-display font-black text-2xl tracking-tighter gradient-text">
-            PVS
+      <div className="container mx-auto max-w-6xl px-5 flex justify-between items-center">
+        <a href="#" className="flex items-center gap-3">
+          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111]">
+            AGÊNCIA <span className="text-[#ad07d7]">PVS</span>
           </span>
-          <span className="hidden sm:inline-block text-xs uppercase tracking-[0.2em] text-slate-400 border-l border-white/15 pl-2.5">
-            Agência
+          <span className="hidden sm:inline-block text-[11px] uppercase tracking-[0.18em] text-black/45 border-l border-black/15 pl-3">
+            Marketing &amp; Comercial
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-7 font-medium text-sm text-slate-300">
+        <div className="hidden md:flex items-center gap-7 font-medium text-sm text-black/65">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-brand-purple hover:after:w-full after:transition-all"
+              className="hover:text-[#ad07d7] transition-colors"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center">
           <a
             href={BRAND.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-brand-purple hover:bg-brand-purple-dark text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_28px_rgba(139,92,246,0.5)] flex items-center gap-2"
+            className="px-5 py-2.5 rounded-full bg-[#ad07d7] hover:bg-[#32093b] text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 shadow-sm"
           >
-            Solicitar Orçamento <ArrowRight size={15} />
+            Agendar Diagnóstico <ArrowRight size={14} />
           </a>
         </div>
 
         <button
-          className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+          className="md:hidden text-[#111111] p-2 rounded-lg hover:bg-black/5 transition-colors"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Abrir menu"
         >
@@ -140,17 +134,17 @@ const Navbar = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            className="absolute top-full left-0 w-full bg-[#090910]/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col gap-4 md:hidden"
+            exit={{ opacity: 0, y: -12 }}
+            className="absolute top-full left-0 w-full bg-[#FAF9F6] border-b border-black/10 p-6 flex flex-col gap-4 md:hidden shadow-lg"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="text-lg font-medium text-slate-200 hover:text-brand-purple-light transition-colors"
+                className="text-base font-semibold text-[#111111] hover:text-[#ad07d7]"
               >
                 {link.label}
               </a>
@@ -160,9 +154,9 @@ const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMenuOpen(false)}
-              className="btn-primary mt-2 text-center"
+              className="btn-primary mt-2 text-center text-sm"
             >
-              Solicitar Orçamento <ArrowRight size={16} />
+              Agendar Diagnóstico <ArrowRight size={16} />
             </a>
           </motion.div>
         )}
@@ -172,321 +166,402 @@ const Navbar = () => {
 };
 
 const Hero = () => (
-  <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-grid">
-    <div className="purple-glow -top-24 -right-24 opacity-60" />
-    <div className="purple-glow -bottom-24 -left-24 opacity-35" />
-
-    <div className="container mx-auto px-6 relative z-10">
-      <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+  <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 bg-grid-light overflow-hidden">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="flex flex-col lg:flex-row items-center gap-12">
         <div className="flex-1 text-center lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-brand-purple/10 border border-brand-purple/30 text-brand-purple-light text-xs font-bold mb-6 tracking-widest uppercase">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Agência de Marketing &amp; Performance
-            </div>
+            <span className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-[#ad07d7]/10 text-[#ad07d7] text-xs font-bold uppercase tracking-[0.16em] mb-5">
+              {BRAND.location}
+            </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-[1.08] mb-6">
-              Transformamos sua empresa em uma{' '}
-              <span className="gradient-text">marca que gera resultados.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.08] text-[#111111] mb-5">
+              Posicionamento que atrai.{' '}
+              <span className="text-[#ad07d7]">Estrutura que converte.</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-400 mb-9 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Mais de <strong className="text-white">10 milhões de visualizações</strong> geradas
-              com estratégia, captação profissional, sites de alta conversão e tráfego pago.
+            <p className="text-base sm:text-lg text-black/65 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Unimos produção de conteúdo, tráfego pago, automação, treinamento comercial e CRM
+              próprio para empresas que buscam crescimento organizado.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+            <div className="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start mb-10">
               <a
                 href={BRAND.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-primary text-sm sm:text-base"
               >
-                Quero estruturar meu marketing <ArrowRight size={18} />
+                Agendar Reunião e Diagnóstico <ArrowRight size={17} />
               </a>
-              <a href="#resultados" className="btn-secondary">
-                <Play size={16} className="text-brand-purple-light" /> Ver Resultados
+              <a href="#casos" className="btn-secondary text-sm sm:text-base">
+                Ver Casos Reais
               </a>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10">
-              <div>
-                <p className="text-2xl sm:text-3xl font-display font-extrabold gradient-text">
-                  +10M
-                </p>
-                <p className="text-xs text-slate-400 mt-0.5">Visualizações</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-display font-extrabold text-white">
-                  +36
-                </p>
-                <p className="text-xs text-slate-400 mt-0.5">Clientes ativos</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-display font-extrabold text-white">
-                  +267
-                </p>
-                <p className="text-xs text-slate-400 mt-0.5">Projetos entregues</p>
-              </div>
+            <div className="card-white grid grid-cols-2 sm:grid-cols-4 gap-5 p-5 max-w-2xl mx-auto lg:mx-0">
+              {METRICS.map((m) => (
+                <div key={m.id}>
+                  <p
+                    className={`font-display text-2xl sm:text-3xl font-extrabold ${
+                      m.highlight ? 'text-[#ad07d7]' : 'text-[#111111]'
+                    }`}
+                  >
+                    <AnimatedNumber target={m.value} prefix={m.prefix} suffix={m.suffix} />
+                  </p>
+                  <p className="text-[11px] font-semibold text-black/55 mt-0.5 leading-tight">
+                    {m.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
 
-        <div className="flex-1 w-full max-w-lg lg:max-w-none relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative"
-          >
-            <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-b from-brand-purple/20 via-[#0d0d16] to-[#050508] shadow-2xl shadow-brand-purple/20 p-4 sm:p-6">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(139,92,246,0.22),transparent_65%)] pointer-events-none" />
-              <img
-                src="/pvs-boneco-hero.png"
-                alt="Agência PVS - Estratégia Digital"
-                className="w-full h-auto max-h-[460px] object-contain mx-auto relative z-10 drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]"
-              />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex-1 w-full max-w-md lg:max-w-md"
+        >
+          <div className="card-white p-5 sm:p-6 relative bg-gradient-to-b from-white to-[#FAF9F6]">
+            <img
+              src="/pvs-boneco-hero.png"
+              alt="Agência PVS - Estratégia Digital e Comercial"
+              className="w-full h-auto max-h-[390px] object-contain mx-auto"
+            />
+            <div className="mt-4 pt-4 border-t border-black/10 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-bold text-[#111111]">{BRAND.instagramHandle}</span>
+              </div>
+              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#ad07d7]/10 text-[#ad07d7]">
+                +10M Visualizações
+              </span>
             </div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  </section>
+);
 
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-4 -right-2 sm:-right-6 glass-card px-4 py-3 shadow-xl border-emerald-400/30 bg-[#0b0b14]/90 z-20"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400">
-                  <TrendingUp size={18} />
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-                    Alcance Comprovado
-                  </p>
-                  <p className="text-base font-display font-extrabold text-white">+10M Views</p>
-                </div>
-              </div>
-            </motion.div>
+const AboutSection = () => (
+  <section id="quem-somos" className="py-16 md:py-20 bg-white border-y border-black/10">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="grid lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+            Quem Somos
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight mt-2 mb-4">
+            Mais de <span className="text-[#ad07d7]">25 clientes ativos</span> na região operando com
+            método.
+          </h2>
+          <p className="text-sm sm:text-base text-black/70 leading-relaxed mb-4">
+            A Agência PVS nasceu em Atibaia com uma visão prática: marketing só gera retorno real
+            quando conversa diretamente com o comercial da empresa.
+          </p>
+          <p className="text-sm sm:text-base text-black/70 leading-relaxed">
+            Em vez de entregar peças isoladas, estruturamos toda a jornada — da captação presencial
+            dentro da sua empresa até o controle de vendas no CRM.
+          </p>
+        </div>
 
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-              className="absolute -bottom-4 -left-2 sm:-left-6 glass-card px-4 py-3 shadow-xl border-brand-purple/30 bg-[#0b0b14]/90 z-20"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-brand-purple/20 rounded-xl flex items-center justify-center text-brand-purple-light">
-                  <Instagram size={18} />
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-                    Instagram Oficial
-                  </p>
-                  <p className="text-sm font-bold text-white">{BRAND.instagramHandle}</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+        <div className="lg:col-span-6 space-y-4">
+          <div className="rounded-2xl bg-[#32093b] text-white p-6 shadow-lg">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-fuchsia-300 mb-1.5">
+              Presença Local &amp; Estratégia
+            </p>
+            <h3 className="text-xl font-bold text-white mb-1.5">
+              Equipe presencial na sua operação
+            </h3>
+            <p className="text-sm text-white/75 leading-relaxed">
+              Vamos até a empresa para gravar, fotografar e entender o atendimento real de perto.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="card-white p-5">
+              <span className="text-[11px] font-extrabold text-[#ad07d7] tracking-widest">
+                ATRAÇÃO
+              </span>
+              <h4 className="text-base font-bold mt-1.5 mb-1">Visibilidade Diária</h4>
+              <p className="text-xs text-black/60 leading-relaxed">
+                Conteúdo, audiovisual e mídia paga alinhados.
+              </p>
+            </div>
+            <div className="card-white p-5">
+              <span className="text-[11px] font-extrabold text-[#ad07d7] tracking-widest">
+                CONVERSÃO
+              </span>
+              <h4 className="text-base font-bold mt-1.5 mb-1">Processo Comercial</h4>
+              <p className="text-xs text-black/60 leading-relaxed">
+                Automação, treinamento e CRM próprio.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 );
 
-const ClientsMarquee = () => (
-  <section className="py-10 border-y border-white/10 bg-white/[0.015] overflow-hidden">
-    <div className="container mx-auto px-6 mb-5 text-center">
-      <p className="text-xs uppercase tracking-[0.25em] text-slate-500 font-semibold">
-        Empresas que confiam na Agência PVS
-      </p>
-    </div>
-    <div className="flex overflow-hidden">
-      <motion.div
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-        className="flex gap-12 md:gap-20 items-center whitespace-nowrap px-6"
-      >
-        {[...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, idx) => (
-          <div
-            key={`${client.name}-${idx}`}
-            className="h-20 w-28 flex items-center justify-center flex-shrink-0 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-          >
-            <img
-              src={client.logo}
-              alt={client.name}
-              className="max-h-full max-w-full object-contain rounded-lg"
-            />
-          </div>
-        ))}
-      </motion.div>
+const ContrastSection = () => (
+  <section className="py-16 md:py-20">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="max-w-3xl mb-10">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+          Por que estruturar?
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight mt-2 mb-3">
+          Boas empresas perdem espaço quando{' '}
+          <span className="text-[#ad07d7]">marketing e vendas não se conectam.</span>
+        </h2>
+        <p className="text-sm sm:text-base text-black/65">
+          O cliente pesquisa, compara em segundos e escolhe quem passa mais profissionalismo e
+          responde melhor.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="card-white p-7">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-black/50 mb-5">
+            Cenário Comum (Sem Estrutura)
+          </p>
+          <ul className="space-y-3.5 text-sm text-black/75">
+            {[
+              'Redes sociais e site que não refletem o porte real da empresa',
+              'Anúncios rodando sem página ou filtro para qualificar o contato',
+              'Leads demoram para ser respondidos e esfriam no WhatsApp',
+              'Falta de histórico: ninguém acompanha quantos orçamentos ficaram pelo caminho',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <span className="w-2 h-2 rounded-full bg-black/25 mt-2 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-2xl bg-[#ad07d7]/[0.04] border border-[#ad07d7]/25 p-7">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#ad07d7] mb-5">
+            Operação Conectada PVS
+          </p>
+          <ul className="space-y-3.5 text-sm text-[#111111]">
+            {[
+              'Posicionamento visual forte com fotos, vídeos reais e drone',
+              'Google e Meta Ads direcionando demanda para o canal certo',
+              'Automação organizando o primeiro atendimento com agilidade',
+              'CRM próprio + equipe treinada acompanhando cada negociação até o fechamento',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <CheckCircle2 className="text-[#ad07d7] flex-shrink-0 mt-0.5" size={17} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 );
 
-const SectionHeading = ({
-  badge,
-  title,
-  subtitle,
-  centered = true,
-}: {
-  badge?: string;
-  title: string;
-  subtitle?: string;
-  centered?: boolean;
-}) => (
-  <div className={`mb-14 ${centered ? 'text-center mx-auto max-w-3xl' : ''}`}>
-    {badge && (
-      <span className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-brand-purple/10 border border-brand-purple/25 text-brand-purple-light text-xs font-bold uppercase tracking-widest mb-4">
-        <Sparkles size={13} /> {badge}
-      </span>
-    )}
-    <h2 className="text-3xl md:text-5xl mb-4 leading-tight">{title}</h2>
-    {subtitle && <p className="text-base md:text-lg text-slate-400 leading-relaxed">{subtitle}</p>}
-  </div>
-);
+const StoriesCasesSection = () => {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = STORY_CASES[activeIdx];
 
-const ResultsSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? RESULT_SHOWCASE.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev === RESULT_SHOWCASE.length - 1 ? 0 : prev + 1));
-  };
+  const handlePrev = () =>
+    setActiveIdx((prev) => (prev - 1 + STORY_CASES.length) % STORY_CASES.length);
+  const handleNext = () => setActiveIdx((prev) => (prev + 1) % STORY_CASES.length);
 
   return (
-    <section id="resultados" className="py-24 relative overflow-hidden">
-      <div className="purple-glow top-10 left-1/2 -translate-x-1/2 opacity-30" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <SectionHeading
-          badge="Resultados Reais"
-          title="Números que comprovam nossa entrega"
-          subtitle="Não trabalhamos com métricas de vaidade. Unimos conteúdo estratégico, captação de alto nível e tráfego pago para gerar atenção e vendas."
-        />
-
-        <div className="grid md:grid-cols-3 gap-6 mb-20">
-          {METRICS.map((metric, i) => (
-            <motion.div
-              key={metric.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass-card glass-card-hover p-8 text-center relative overflow-hidden group"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-brand-purple/15 border border-brand-purple/25 flex items-center justify-center text-brand-purple-light mx-auto mb-5 group-hover:scale-110 transition-transform">
-                <metric.icon size={24} />
-              </div>
-              <div
-                className={`text-5xl md:text-6xl font-display font-black bg-gradient-to-r ${metric.accent} bg-clip-text text-transparent mb-2`}
-              >
-                <AnimatedNumber
-                  target={metric.value}
-                  prefix={metric.prefix}
-                  suffix={metric.suffix}
-                />
-              </div>
-              <h3 className="text-xl mb-2">{metric.label}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{metric.sublabel}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Interactive 3D Coverflow Showcase */}
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-8">
-            <h3 className="text-2xl md:text-3xl mb-2">Ecossistema em Ação</h3>
-            <p className="text-sm text-slate-400">
-              Navegue pelos pilares que geram alcance, autoridade e clientes todos os dias
+    <section id="casos" className="py-16 md:py-24 bg-white border-y border-black/10">
+      <div className="container mx-auto max-w-6xl px-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+              Provas no {BRAND.instagramHandle}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold mt-1">
+              Casos Reais em Stories
+            </h2>
+            <p className="text-sm text-black/60 mt-1">
+              Toque em um cliente para ver resultados, recortes reais do Instagram e entregas
             </p>
           </div>
 
-          <div className="relative h-[380px] sm:h-[420px] flex items-center justify-center select-none">
-            {RESULT_SHOWCASE.map((item, idx) => {
-              const total = RESULT_SHOWCASE.length;
-              let offset = idx - activeIndex;
-              if (offset > total / 2) offset -= total;
-              if (offset < -total / 2) offset += total;
-
-              const isCenter = offset === 0;
-              const absOffset = Math.abs(offset);
-              const translateX = offset * 210;
-              const scale = isCenter ? 1 : absOffset === 1 ? 0.8 : 0.65;
-              const opacity = isCenter ? 1 : absOffset === 1 ? 0.55 : 0.2;
-              const zIndex = isCenter ? 30 : absOffset === 1 ? 20 : 10;
-              const blur = isCenter ? 'blur(0px)' : 'blur(2px)';
-
-              return (
-                <motion.div
-                  key={item.id}
-                  onClick={() => setActiveIndex(idx)}
-                  animate={{
-                    x: translateX,
-                    scale,
-                    opacity,
-                  }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  style={{ zIndex, filter: blur }}
-                  className={`absolute w-[280px] sm:w-[340px] rounded-3xl overflow-hidden border cursor-pointer bg-[#0b0b14] shadow-2xl ${
-                    isCenter
-                      ? 'border-brand-purple shadow-[0_0_40px_rgba(139,92,246,0.3)]'
-                      : 'border-white/10'
-                  }`}
-                >
-                  <div className="relative h-52 overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b14] via-black/20 to-transparent" />
-                    <span className="absolute top-3 left-3 py-1 px-3 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-bold text-brand-purple-light">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <p className="text-2xl font-display font-extrabold gradient-text mb-1">
-                      {item.metric}
-                    </p>
-                    <h4 className="text-lg font-bold text-white mb-1">{item.title}</h4>
-                    <p className="text-xs text-slate-400 leading-relaxed">{item.submetric}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-center gap-4 mt-4">
+          <div className="flex items-center gap-2">
             <button
               onClick={handlePrev}
-              className="w-11 h-11 rounded-full bg-white/5 border border-white/15 hover:border-brand-purple hover:bg-brand-purple/20 flex items-center justify-center text-white transition-all cursor-pointer"
-              aria-label="Anterior"
+              className="w-10 h-10 rounded-full bg-[#FAF9F6] border border-black/10 hover:border-[#ad07d7] flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Case anterior"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={18} />
             </button>
-            <div className="flex gap-2">
-              {RESULT_SHOWCASE.map((item, idx) => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === activeIndex ? 'w-8 bg-brand-purple' : 'w-2 bg-white/20 hover:bg-white/40'
-                  }`}
-                  aria-label={`Slide ${idx + 1}`}
-                />
-              ))}
-            </div>
             <button
               onClick={handleNext}
-              className="w-11 h-11 rounded-full bg-white/5 border border-white/15 hover:border-brand-purple hover:bg-brand-purple/20 flex items-center justify-center text-white transition-all cursor-pointer"
-              aria-label="Próximo"
+              className="w-10 h-10 rounded-full bg-[#FAF9F6] border border-black/10 hover:border-[#ad07d7] flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Próximo case"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </button>
+          </div>
+        </div>
+
+        {/* Story Rings */}
+        <div className="flex gap-5 overflow-x-auto no-scrollbar pb-5">
+          {STORY_CASES.map((item, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveIdx(idx)}
+                className="flex flex-col items-center gap-2 flex-shrink-0 w-24 cursor-pointer group"
+              >
+                <div
+                  className={`transition-transform ${
+                    isActive
+                      ? 'story-ring-active scale-105'
+                      : 'story-ring-idle group-hover:opacity-80'
+                  }`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-16 h-16 rounded-full object-cover bg-white border-2 border-white"
+                  />
+                </div>
+                <span
+                  className={`text-xs font-semibold text-center leading-tight line-clamp-2 ${
+                    isActive ? 'text-[#ad07d7]' : 'text-black/70'
+                  }`}
+                >
+                  {item.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Story Viewer */}
+        <div className="bg-[#FAF9F6] border border-black/10 rounded-3xl p-5 sm:p-9">
+          <div className="grid md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-5 flex justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0.6, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.6 }}
+                  transition={{ duration: 0.22 }}
+                  className="relative w-full max-w-[300px] aspect-[9/16] rounded-[28px] overflow-hidden bg-[#111111] text-white shadow-xl border-[3px] border-[#ad07d7]"
+                >
+                  {/* Progress Bars */}
+                  <div className="absolute top-3 left-3 right-3 z-20 flex gap-1.5">
+                    {STORY_CASES.map((_, idx) => (
+                      <div
+                        key={idx}
+                        className={`h-1 flex-1 rounded-full ${
+                          idx <= activeIdx ? 'bg-white' : 'bg-white/35'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Story Header */}
+                  <div className="absolute top-6 left-3 right-3 z-20 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <img
+                        src={current.image}
+                        alt={current.name}
+                        className="w-8 h-8 rounded-full object-cover border border-white/40"
+                      />
+                      <div>
+                        <p className="text-xs font-bold leading-tight text-white">{current.name}</p>
+                        <p className="text-[10px] text-white/75">{current.handle}</p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#ad07d7] font-bold">
+                      Case PVS
+                    </span>
+                  </div>
+
+                  <img
+                    src={current.image}
+                    alt={current.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/60" />
+
+                  <div className="absolute bottom-5 left-4 right-4 z-20">
+                    <p className="font-display text-2xl font-extrabold text-white mb-1">
+                      {current.metric}
+                    </p>
+                    <p className="text-xs text-white/85 leading-snug">{current.caption}</p>
+                  </div>
+
+                  <button
+                    onClick={handlePrev}
+                    className="absolute inset-y-12 left-0 w-1/3 z-10 cursor-pointer"
+                    aria-label="Anterior"
+                  />
+                  <button
+                    onClick={handleNext}
+                    className="absolute inset-y-12 right-0 w-1/3 z-10 cursor-pointer"
+                    aria-label="Próximo"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="md:col-span-7">
+              <span className="inline-block py-1 px-3 rounded-full bg-[#ad07d7]/10 text-[#ad07d7] text-xs font-bold uppercase tracking-wider mb-3">
+                {current.segment}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mb-2">
+                {current.name}
+              </h3>
+              <p className="text-xs font-semibold text-black/45 mb-4">{current.handle}</p>
+              <p className="text-sm sm:text-base text-black/70 leading-relaxed mb-6 max-w-xl">
+                {current.summary}
+              </p>
+
+              <div className="mb-7">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-black/45 mb-2.5">
+                  Destaques do Case
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {current.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-xs font-semibold text-[#111111]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-black/10">
+                <button
+                  onClick={handlePrev}
+                  className="px-4 py-2 rounded-full bg-white border border-black/10 hover:border-[#ad07d7] text-xs font-bold cursor-pointer"
+                >
+                  ← Anterior
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="px-5 py-2 rounded-full bg-[#ad07d7] hover:bg-[#32093b] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Próximo Case →
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -494,175 +569,121 @@ const ResultsSection = () => {
   );
 };
 
-const AboutSection = () => (
-  <section id="quem-somos" className="py-24 bg-zinc-950/60 border-y border-white/5 relative overflow-hidden">
-    <div className="container mx-auto px-6">
-      <div className="flex flex-col lg:flex-row items-center gap-14">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="flex-1 w-full max-w-md"
-        >
-          <div className="relative rounded-3xl overflow-hidden border border-brand-purple/30 bg-gradient-to-b from-brand-purple/15 to-[#090910] p-4 shadow-2xl shadow-brand-purple/15">
-            <img
-              src="/pvs-boneco-sobre.png"
-              alt="Quem Somos - Agência PVS"
-              className="w-full h-auto rounded-2xl object-cover"
-            />
-            <div className="mt-4 p-4 rounded-2xl bg-black/60 border border-white/10 flex items-center justify-between">
-              <div>
-                <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-                  Base Operacional
-                </p>
-                <p className="text-sm font-bold text-white">{BRAND.location}</p>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/25">
-                Atendimento Presencial &amp; Online
-              </span>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="flex-1"
-        >
-          <SectionHeading
-            centered={false}
-            badge="Quem Somos"
-            title="Um parceiro estratégico para empresas que querem crescer de verdade"
-            subtitle="A Agência PVS nasceu para resolver um problema comum: empresas boas que não são vistas no digital — ou que postam sem estratégia e acabam vendo marketing como custo."
-          />
-
-          <p className="text-slate-300 leading-relaxed mb-8">
-            Cuidamos de todo o ecossistema da sua marca: da captação presencial de foto, vídeo e
-            drone à criação de roteiros, gestão de Instagram, desenvolvimento de sites profissionais e
-            campanhas de tráfego pago no Meta e Google Ads.
-          </p>
-
-          <div className="grid sm:grid-cols-2 gap-3.5 mb-9">
-            {DIFFERENTIATORS.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10"
-              >
-                <CheckCircle2 className="text-brand-purple-light flex-shrink-0" size={18} />
-                <span className="text-sm font-medium text-slate-200">{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <a
-            href={BRAND.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary inline-flex"
-          >
-            Quero um time cuidando do meu marketing <ArrowRight size={18} />
-          </a>
-        </motion.div>
-      </div>
-    </div>
-  </section>
-);
-
 const ServicesSection = () => {
-  const [selectedId, setSelectedId] = useState(SERVICES[0].id);
-  const activeService = SERVICES.find((s) => s.id === selectedId) || SERVICES[0];
+  const allServices = [...MARKETING_SERVICES, ...COMMERCIAL_SERVICES];
+  const [selectedNum, setSelectedNum] = useState('01');
+  const active = allServices.find((s) => s.num === selectedNum) || allServices[0];
 
   return (
-    <section id="servicos" className="py-24 relative">
-      <div className="purple-glow bottom-0 right-0 opacity-30" />
+    <section id="servicos" className="py-16 md:py-24">
+      <div className="container mx-auto max-w-6xl px-5">
+        <div className="max-w-3xl mb-10">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+            O Que Fazemos — Soluções Completas
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">
+            Todas as frentes integradas em um único ecossistema
+          </h2>
+          <p className="text-sm sm:text-base text-black/65">
+            Clique em qualquer serviço abaixo para ver os entregáveis incluídos.
+          </p>
+        </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <SectionHeading
-          badge="O Que Fazemos"
-          title="Tudo que sua empresa precisa em um único ecossistema"
-          subtitle="Selecione cada serviço abaixo para explorar como estruturamos sua presença digital do zero à escala."
-        />
-
-        {/* Quick Select Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-10">
-          {SERVICES.map((service) => {
-            const isSelected = service.id === selectedId;
+        {/* Frente 01 - Marketing */}
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-black/45 mb-3">
+          Frente 01 — Atração &amp; Posicionamento
+        </p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+          {MARKETING_SERVICES.map((service) => {
+            const isSelected = service.num === selectedNum;
             return (
               <button
-                key={service.id}
-                onClick={() => setSelectedId(service.id)}
-                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-3.5 ${
+                key={service.num}
+                onClick={() => setSelectedNum(service.num)}
+                className={`text-left p-5 rounded-2xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-brand-purple/15 border-brand-purple shadow-[0_0_24px_rgba(139,92,246,0.2)]'
-                    : 'bg-white/[0.03] border-white/10 hover:border-white/25 hover:bg-white/[0.05]'
+                    ? 'bg-white border-[#ad07d7] shadow-[0_8px_24px_rgba(173,7,215,0.14)]'
+                    : 'bg-white border-black/10 hover:border-[#ad07d7]/45'
                 }`}
               >
-                <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${service.bg} ${service.color}`}
-                >
-                  <service.icon size={22} />
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-display text-xs font-extrabold text-[#ad07d7]">
+                    {service.num} · {service.tag.toUpperCase()}
+                  </span>
+                  <service.icon size={18} className="text-[#ad07d7]" />
                 </div>
-                <div>
-                  <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
-                    {service.badge}
-                  </p>
-                  <p className="text-sm sm:text-base font-bold text-white">{service.shortTitle}</p>
-                </div>
+                <h3 className="text-base font-bold text-[#111111] mb-1.5">{service.title}</h3>
+                <p className="text-xs text-black/60 leading-relaxed">{service.description}</p>
               </button>
             );
           })}
         </div>
 
-        {/* Interactive Detail Panel */}
+        {/* Frente 02 - Comercial, Automação & CRM */}
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-black/45 mb-3">
+          Frente 02 — Comercial, Automação &amp; CRM
+        </p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {COMMERCIAL_SERVICES.map((service) => {
+            const isSelected = service.num === selectedNum;
+            return (
+              <button
+                key={service.num}
+                onClick={() => setSelectedNum(service.num)}
+                className={`text-left p-5 rounded-2xl border transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#ad07d7]/[0.06] border-[#ad07d7] shadow-[0_8px_24px_rgba(173,7,215,0.14)]'
+                    : 'bg-[#ad07d7]/[0.03] border-[#ad07d7]/20 hover:border-[#ad07d7]/55'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-display text-xs font-extrabold text-[#ad07d7]">
+                    {service.num} · {service.tag.toUpperCase()}
+                  </span>
+                  <service.icon size={18} className="text-[#ad07d7]" />
+                </div>
+                <h3 className="text-base font-bold text-[#111111] mb-1.5">{service.title}</h3>
+                <p className="text-xs text-black/65 leading-relaxed">{service.description}</p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Service Detail Strip */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeService.id}
-            initial={{ opacity: 0, y: 14 }}
+            key={active.num}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.25 }}
-            className="glass-card p-6 sm:p-10 border-brand-purple/25"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="card-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-[#ad07d7]/30"
           >
-            <div className="flex flex-col lg:flex-row items-center gap-10">
-              <div className="flex-1">
-                <span className="inline-block py-1 px-3 rounded-full bg-brand-purple/15 text-brand-purple-light text-xs font-bold uppercase tracking-wider mb-4">
-                  {activeService.badge}
-                </span>
-                <h3 className="text-2xl sm:text-4xl mb-4">{activeService.title}</h3>
-                <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-                  {activeService.description}
-                </p>
-
-                <ul className="space-y-3 mb-8">
-                  {activeService.deliverables.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-slate-200 text-sm sm:text-base">
-                      <CheckCircle2 className="text-emerald-400 flex-shrink-0" size={18} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={BRAND.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary inline-flex"
-                >
-                  {activeService.cta} <ArrowRight size={18} />
-                </a>
-              </div>
-
-              <div className="flex-1 w-full">
-                <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-                  <img
-                    src={activeService.image}
-                    alt={activeService.title}
-                    className="w-full aspect-video object-cover"
-                  />
-                </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#ad07d7]">
+                {active.num} · {active.tag}
+              </span>
+              <h3 className="text-xl sm:text-2xl font-extrabold mt-1 mb-3">{active.title}</h3>
+              <div className="flex flex-wrap gap-2.5">
+                {active.deliverables.map((d) => (
+                  <span
+                    key={d}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-black/10 text-xs font-semibold text-[#111111]"
+                  >
+                    <CheckCircle2 size={14} className="text-[#ad07d7]" /> {d}
+                  </span>
+                ))}
               </div>
             </div>
+
+            <a
+              href={BRAND.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary text-sm flex-shrink-0"
+            >
+              Incluir no Diagnóstico <ArrowRight size={16} />
+            </a>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -670,142 +691,64 @@ const ServicesSection = () => {
   );
 };
 
-const MethodAndProblemSection = () => (
-  <section id="metodo" className="py-24 bg-zinc-950/70 border-y border-white/5">
-    <div className="container mx-auto px-6">
-      {/* Problem vs Growth Graph */}
-      <div className="flex flex-col lg:flex-row gap-14 items-center mb-24">
-        <div className="flex-1">
-          <SectionHeading
-            centered={false}
-            badge="Diagnóstico"
-            title="O problema não é falta de marketing, é falta de estrutura"
-            subtitle="Sem um sistema conectado, a empresa posta sem constância, não aparece no Google e depende apenas de indicações."
-          />
-          <ul className="space-y-3.5 mb-8">
-            {[
-              'Posta sem estratégia ou roteiro comercial',
-              'Não tem identidade visual que passe autoridade',
-              'Não aparece quando o cliente pesquisa no Google',
-              'Depende de indicações e não gera demanda previsível',
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-3 text-slate-300">
-                <X className="text-red-400 flex-shrink-0" size={18} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={BRAND.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary inline-flex"
-          >
-            Quero organizar meu marketing <ArrowRight size={16} />
-          </a>
-        </div>
-
-        <div className="flex-1 w-full">
-          <div className="glass-card p-8 border-brand-purple/25">
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-sm font-bold text-white">Previsibilidade de Crescimento</span>
-              <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">
-                + Retorno Composto
-              </span>
-            </div>
-
-            <div className="mb-6 flex justify-between items-end h-48 w-full relative">
-              <div className="absolute inset-0 flex flex-col justify-between opacity-10">
-                <div className="border-t border-white w-full" />
-                <div className="border-t border-white w-full" />
-                <div className="border-t border-white w-full" />
-                <div className="border-t border-white w-full" />
-              </div>
-
-              <svg viewBox="0 0 200 100" className="w-full h-full overflow-visible">
-                <path
-                  d="M0 85 L20 88 L40 82 L60 85 L80 78 L100 90 L120 82 L140 88 L160 80 L180 85 L200 88"
-                  fill="none"
-                  stroke="#ef4444"
-                  strokeWidth="2"
-                  strokeDasharray="4"
-                />
-                <motion.path
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 1.8, ease: 'easeOut' }}
-                  d="M0 85 Q 50 85, 100 58 T 200 10"
-                  fill="none"
-                  stroke="#8b5cf6"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-                <motion.circle
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 1.6 }}
-                  cx="200"
-                  cy="10"
-                  r="4.5"
-                  fill="#d946ef"
-                />
-              </svg>
-            </div>
-
-            <div className="flex justify-between text-xs text-slate-400 font-semibold">
-              <span className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500" /> Sem Estrutura
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-purple" /> Crescimento com PVS
-              </span>
-            </div>
-          </div>
-        </div>
+const FlowSection = () => (
+  <section id="fluxo" className="py-16 md:py-20 bg-white border-y border-black/10">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="max-w-3xl mb-10">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+          Fluxo Integrado
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">
+          Uma jornada única da <span className="text-[#ad07d7]">atenção ao fechamento</span>
+        </h2>
+        <p className="text-sm sm:text-base text-black/65">
+          Cada etapa alimenta a próxima — sem pontas soltas entre marketing e vendas.
+        </p>
       </div>
 
-      {/* 4-Step Method */}
-      <SectionHeading
-        badge="Nosso Método"
-        title="Você não precisa fazer tudo de uma vez, mas precisa começar certo"
-        subtitle="Evoluímos etapa por etapa respeitando o momento do seu negócio."
-      />
-
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {METHOD_STEPS.map((step, i) => (
-          <motion.div
-            key={step.step}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="glass-card glass-card-hover p-7 flex flex-col justify-between"
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+        {FLOW_STAGES.map((stage) => (
+          <div
+            key={stage.step}
+            className={`rounded-2xl p-6 ${
+              stage.highlight
+                ? 'bg-[#32093b] text-white shadow-lg'
+                : 'bg-[#FAF9F6] border border-black/10 text-[#111111]'
+            }`}
           >
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-brand-purple/15 border border-brand-purple/40 flex items-center justify-center text-brand-purple-light font-display font-black text-lg">
-                  {step.step}
-                </div>
-                <step.icon size={22} className="text-slate-500" />
-              </div>
-              <h3 className="text-xl mb-3">{step.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed mb-6">{step.description}</p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {step.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+            <span
+              className={`font-display text-[11px] font-extrabold tracking-widest ${
+                stage.highlight ? 'text-fuchsia-300' : 'text-[#ad07d7]'
+              }`}
+            >
+              {stage.step}
+            </span>
+            <h3
+              className={`text-lg font-bold mt-2 mb-2 ${
+                stage.highlight ? 'text-white' : 'text-[#111111]'
+              }`}
+            >
+              {stage.title}
+            </h3>
+            <p
+              className={`text-xs sm:text-sm leading-relaxed ${
+                stage.highlight ? 'text-white/80' : 'text-black/65'
+              }`}
+            >
+              {stage.description}
+            </p>
+          </div>
         ))}
+      </div>
+
+      <div className="rounded-2xl bg-[#ad07d7]/[0.05] border border-[#ad07d7]/25 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="font-display text-sm sm:text-base font-bold text-[#32093b]">
+          Implementação gradual: começamos pelo ponto mais urgente da sua empresa e evoluímos etapa
+          por etapa.
+        </p>
+        <span className="px-4 py-1.5 rounded-full bg-[#ad07d7] text-white text-xs font-bold uppercase tracking-wider flex-shrink-0">
+          Sob Medida
+        </span>
       </div>
     </div>
   </section>
@@ -815,15 +758,15 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="glass-card px-6 border-white/10 hover:border-brand-purple/30 transition-colors">
+    <div className="card-white px-6">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full py-5 flex justify-between items-center text-left gap-4 cursor-pointer"
       >
-        <span className="text-base sm:text-lg font-semibold text-white">{question}</span>
+        <span className="text-sm sm:text-base font-bold text-[#111111]">{question}</span>
         <ChevronDown
-          size={20}
-          className={`text-brand-purple-light flex-shrink-0 transition-transform duration-300 ${
+          size={18}
+          className={`text-[#ad07d7] flex-shrink-0 transition-transform duration-300 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -836,7 +779,7 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <p className="pb-5 text-sm sm:text-base text-slate-400 leading-relaxed">{answer}</p>
+            <p className="pb-5 text-sm text-black/65 leading-relaxed">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -845,14 +788,15 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
 };
 
 const FAQSection = () => (
-  <section id="faq" className="py-24">
-    <div className="container mx-auto px-6 max-w-4xl">
-      <SectionHeading
-        badge="Dúvidas"
-        title="Perguntas Frequentes"
-        subtitle="Tudo o que você precisa saber antes de começar com a Agência PVS."
-      />
-      <div className="space-y-4">
+  <section id="faq" className="py-16 md:py-20">
+    <div className="container mx-auto max-w-4xl px-5">
+      <div className="text-center mb-10">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+          Dúvidas
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">Perguntas Frequentes</h2>
+      </div>
+      <div className="space-y-3.5">
         {FAQS.map((faq) => (
           <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
         ))}
@@ -862,29 +806,39 @@ const FAQSection = () => (
 );
 
 const FinalCTA = () => (
-  <section className="py-24 relative overflow-hidden">
-    <div className="purple-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-45" />
-    <div className="container mx-auto px-6 relative z-10">
-      <div className="glass-card border-brand-purple/30 p-10 sm:p-16 text-center max-w-4xl mx-auto">
-        <span className="inline-block py-1 px-4 rounded-full bg-brand-purple/15 text-brand-purple-light text-xs font-bold uppercase tracking-widest mb-5">
-          Próximo Passo
-        </span>
-        <h2 className="text-3xl sm:text-5xl mb-5 leading-tight">
-          Pronto para levar sua empresa para o próximo nível?
-        </h2>
-        <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-9">
-          Conte como os clientes chegam até você hoje e receba um plano sob medida para estruturar
-          seu marketing e gerar mais vendas.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+  <section className="py-10 pb-20">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="rounded-3xl bg-[#32093b] text-white p-8 sm:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-xl">
+        <div className="max-w-xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-300 mb-3">
+            Reunião de Diagnóstico
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight mb-4">
+            Agende sua reunião e ganhe um diagnóstico completo
+          </h2>
+          <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+            Analisamos seu posicionamento digital, canais de aquisição e processo comercial para
+            indicar o melhor caminho para o momento da sua empresa — sem compromisso.
+          </p>
+        </div>
+
+        <div className="flex flex-col items-start gap-4 flex-shrink-0">
           <a
             href={BRAND.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary text-base sm:text-lg px-9 py-4"
+            className="px-8 py-4 rounded-full bg-[#ad07d7] hover:bg-fuchsia-500 text-white font-bold text-sm sm:text-base transition-colors shadow-lg flex items-center gap-2"
           >
-            Falar com a equipe no WhatsApp <ArrowRight size={18} />
+            Agendar no WhatsApp <ArrowRight size={18} />
           </a>
+          <div className="text-xs text-white/75 space-y-1">
+            <div>
+              WhatsApp: <strong>{BRAND.phoneDisplay}</strong>
+            </div>
+            <div>
+              Instagram: <strong>{BRAND.instagramHandle}</strong>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -892,35 +846,30 @@ const FinalCTA = () => (
 );
 
 const Footer = () => (
-  <footer className="bg-black/90 pt-16 pb-10 border-t border-white/10">
-    <div className="container mx-auto px-6">
-      <div className="grid md:grid-cols-4 gap-10 mb-14">
+  <footer className="bg-white border-t border-black/10 py-14">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="grid md:grid-cols-4 gap-10 mb-10">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2.5 mb-4">
-            <span className="font-display font-black text-2xl tracking-tighter gradient-text">
-              PVS
-            </span>
-            <span className="text-xs uppercase tracking-[0.2em] text-slate-400">
-              Marketing Estratégico
-            </span>
+          <div className="font-display font-extrabold text-2xl tracking-tight text-[#111111] mb-3">
+            AGÊNCIA <span className="text-[#ad07d7]">PVS</span>
           </div>
-          <p className="text-slate-400 max-w-sm mb-6 text-sm leading-relaxed">
-            Transformamos a presença digital da sua empresa em um sistema de autoridade, alcance e
-            geração de oportunidades.
+          <p className="text-sm text-black/60 max-w-sm mb-5 leading-relaxed">
+            Marketing estratégico, audiovisual, automação, treinamento comercial e CRM próprio em{' '}
+            {BRAND.location}.
           </p>
           <div className="flex gap-3">
             <a
               href={BRAND.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-purple hover:border-brand-purple transition-all"
+              className="w-10 h-10 rounded-full bg-[#FAF9F6] border border-black/10 flex items-center justify-center text-[#111111] hover:bg-[#ad07d7] hover:text-white transition-all"
               aria-label="Instagram Agência PVS"
             >
               <Instagram size={18} />
             </a>
             <a
               href={`mailto:${BRAND.email}`}
-              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-purple hover:border-brand-purple transition-all"
+              className="w-10 h-10 rounded-full bg-[#FAF9F6] border border-black/10 flex items-center justify-center text-[#111111] hover:bg-[#ad07d7] hover:text-white transition-all"
               aria-label="Email Agência PVS"
             >
               <Mail size={18} />
@@ -929,7 +878,7 @@ const Footer = () => (
               href={BRAND.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-emerald-500 hover:border-emerald-500 transition-all"
+              className="w-10 h-10 rounded-full bg-[#FAF9F6] border border-black/10 flex items-center justify-center text-[#111111] hover:bg-emerald-500 hover:text-white transition-all"
               aria-label="WhatsApp Agência PVS"
             >
               <MessageCircle size={18} />
@@ -938,30 +887,30 @@ const Footer = () => (
         </div>
 
         <div>
-          <h4 className="text-base font-bold mb-5">Navegação</h4>
-          <ul className="space-y-3 text-sm text-slate-400">
+          <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Navegação</h4>
+          <ul className="space-y-2.5 text-sm text-black/65">
             <li>
-              <a href="#resultados" className="hover:text-white transition-colors">
-                Resultados Reais
-              </a>
-            </li>
-            <li>
-              <a href="#quem-somos" className="hover:text-white transition-colors">
+              <a href="#quem-somos" className="hover:text-[#ad07d7] transition-colors">
                 Quem Somos
               </a>
             </li>
             <li>
-              <a href="#servicos" className="hover:text-white transition-colors">
+              <a href="#casos" className="hover:text-[#ad07d7] transition-colors">
+                Casos Reais
+              </a>
+            </li>
+            <li>
+              <a href="#servicos" className="hover:text-[#ad07d7] transition-colors">
                 O Que Fazemos
               </a>
             </li>
             <li>
-              <a href="#metodo" className="hover:text-white transition-colors">
-                Nosso Método
+              <a href="#fluxo" className="hover:text-[#ad07d7] transition-colors">
+                Fluxo Integrado
               </a>
             </li>
             <li>
-              <a href="#faq" className="hover:text-white transition-colors">
+              <a href="#faq" className="hover:text-[#ad07d7] transition-colors">
                 FAQ
               </a>
             </li>
@@ -969,48 +918,48 @@ const Footer = () => (
         </div>
 
         <div>
-          <h4 className="text-base font-bold mb-5">Contato</h4>
-          <ul className="space-y-3.5 text-sm text-slate-400">
+          <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Contato</h4>
+          <ul className="space-y-3 text-sm text-black/65">
             <li className="flex items-center gap-2.5">
-              <MessageCircle size={16} className="text-brand-purple-light flex-shrink-0" />
+              <MessageCircle size={16} className="text-[#ad07d7] flex-shrink-0" />
               <a
                 href={BRAND.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#ad07d7] transition-colors"
               >
                 {BRAND.phoneDisplay}
               </a>
             </li>
             <li className="flex items-center gap-2.5">
-              <Instagram size={16} className="text-brand-purple-light flex-shrink-0" />
+              <Instagram size={16} className="text-[#ad07d7] flex-shrink-0" />
               <a
                 href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
+                className="hover:text-[#ad07d7] transition-colors"
               >
                 {BRAND.instagramHandle}
               </a>
             </li>
             <li className="flex items-center gap-2.5">
-              <Mail size={16} className="text-brand-purple-light flex-shrink-0" />
+              <Mail size={16} className="text-[#ad07d7] flex-shrink-0" />
               <a
                 href={`mailto:${BRAND.email}`}
-                className="hover:text-white transition-colors break-all"
+                className="hover:text-[#ad07d7] transition-colors break-all"
               >
                 {BRAND.email}
               </a>
             </li>
             <li className="flex items-center gap-2.5">
-              <MapPin size={16} className="text-brand-purple-light flex-shrink-0" />
+              <MapPin size={16} className="text-[#ad07d7] flex-shrink-0" />
               <span>{BRAND.location}</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="pt-8 border-t border-white/5 text-center text-slate-500 text-xs">
+      <div className="pt-8 border-t border-black/10 text-center text-black/45 text-xs">
         <p>© {new Date().getFullYear()} Agência PVS Marketing Estratégico. Todos os direitos reservados.</p>
       </div>
     </div>
@@ -1024,9 +973,9 @@ const WhatsAppFloatingButton = () => (
     rel="noopener noreferrer"
     initial={{ opacity: 0, scale: 0.5 }}
     animate={{ opacity: 1, scale: 1 }}
-    whileHover={{ scale: 1.1 }}
-    whileTap={{ scale: 0.92 }}
-    className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-[#5ff034] to-[#25d366] text-white rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] flex items-center justify-center hover:shadow-[0_8px_28px_rgba(37,211,102,0.65)] transition-all"
+    whileHover={{ scale: 1.08 }}
+    whileTap={{ scale: 0.94 }}
+    className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-[#5ff034] to-[#25d366] text-white rounded-full shadow-[0_6px_20px_rgba(37,211,102,0.4)] flex items-center justify-center transition-all"
     aria-label="Falar no WhatsApp"
   >
     <svg viewBox="0 0 24 24" className="w-8 h-8 text-white" fill="currentColor">
@@ -1037,14 +986,14 @@ const WhatsAppFloatingButton = () => (
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#111111] text-[#FAF9F6]/90">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111111]">
       <Navbar />
       <Hero />
-      <ClientsMarquee />
-      <ResultsSection />
       <AboutSection />
+      <ContrastSection />
+      <StoriesCasesSection />
       <ServicesSection />
-      <MethodAndProblemSection />
+      <FlowSection />
       <FAQSection />
       <FinalCTA />
       <Footer />
