@@ -387,7 +387,7 @@ const StoriesCasesSection = () => {
               Provas no {BRAND.instagramHandle}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold mt-1">
-              Casos Reais em Stories
+              Casos Reais
             </h2>
             <p className="text-sm text-black/60 mt-1">
               Toque em um cliente para ver resultados, recortes reais do Instagram e entregas
