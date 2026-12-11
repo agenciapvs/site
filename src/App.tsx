@@ -178,10 +178,6 @@ const Hero = () => (
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-[#ad07d7]/10 text-[#ad07d7] text-xs font-bold uppercase tracking-[0.16em] mb-5">
-              {BRAND.location}
-            </span>
-
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.08] text-[#111111] mb-5">
               Posicionamento que atrai.{' '}
               <span className="text-[#ad07d7]">Estrutura que converte.</span>
@@ -988,14 +984,18 @@ const WhatsAppFloatingButton = () => (
 );
 
 const PortfolioGallerySection = () => {
-  const categories = ['Todos', 'Criativos', 'Audiovisual & Drone', 'Sites'];
+  const categories = ['Todos', 'Criativos', 'Captação & Bastidores', 'Sites'];
   const [activeCategory, setActiveCategory] = useState('Todos');
+  const [showAll, setShowAll] = useState(false);
   const [selectedItem, setSelectedItem] = useState<(typeof PORTFOLIO_ITEMS)[number] | null>(null);
 
   const filtered =
     activeCategory === 'Todos'
       ? PORTFOLIO_ITEMS
       : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
+
+  const visibleItems =
+    activeCategory === 'Todos' && !showAll ? filtered.slice(0, 8) : filtered;
 
   return (
     <section id="portfolio" className="py-16 md:py-24">
@@ -1017,7 +1017,10 @@ const PortfolioGallerySection = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setShowAll(false);
+                }}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   activeCategory === cat
                     ? 'bg-[#ad07d7] text-white shadow-sm'
@@ -1032,7 +1035,7 @@ const PortfolioGallerySection = () => {
 
         <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <AnimatePresence>
-            {filtered.map((item) => (
+            {visibleItems.map((item) => (
               <motion.button
                 layout
                 key={item.id}
@@ -1061,6 +1064,17 @@ const PortfolioGallerySection = () => {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {activeCategory === 'Todos' && filtered.length > 8 && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => setShowAll((prev) => !prev)}
+              className="btn-secondary inline-flex text-xs sm:text-sm"
+            >
+              {showAll ? 'Mostrar menos trabalhos' : `Ver todos os trabalhos (${filtered.length})`}
+            </button>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>
