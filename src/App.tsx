@@ -21,6 +21,9 @@ import {
   COMMERCIAL_SERVICES,
   FLOW_STAGES,
   FAQS,
+  PORTFOLIO_ITEMS,
+  ONBOARDING_STEPS,
+  DIAGNOSTIC_OPTIONS,
 } from './constants';
 
 const AnimatedNumber = ({
@@ -984,6 +987,273 @@ const WhatsAppFloatingButton = () => (
   </motion.a>
 );
 
+const PortfolioGallerySection = () => {
+  const categories = ['Todos', 'Criativos', 'Audiovisual & Drone', 'Sites'];
+  const [activeCategory, setActiveCategory] = useState('Todos');
+  const [selectedItem, setSelectedItem] = useState<(typeof PORTFOLIO_ITEMS)[number] | null>(null);
+
+  const filtered =
+    activeCategory === 'Todos'
+      ? PORTFOLIO_ITEMS
+      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
+
+  return (
+    <section id="portfolio" className="py-16 md:py-24">
+      <div className="container mx-auto max-w-6xl px-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+              Portfólio Visual
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">
+              Explore nossos trabalhos
+            </h2>
+            <p className="text-sm sm:text-base text-black/60 mt-1">
+              Filtre por categoria e clique em qualquer entrega para ampliar
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  activeCategory === cat
+                    ? 'bg-[#ad07d7] text-white shadow-sm'
+                    : 'bg-white border border-black/10 text-black/65 hover:border-[#ad07d7]/50'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <AnimatePresence>
+            {filtered.map((item) => (
+              <motion.button
+                layout
+                key={item.id}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setSelectedItem(item)}
+                className="card-white card-white-hover overflow-hidden text-left group cursor-pointer flex flex-col"
+              >
+                <div className="relative h-52 w-full overflow-hidden bg-black/5">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] font-bold text-[#ad07d7] shadow-sm">
+                    {item.category}
+                  </span>
+                </div>
+                <div className="p-4">
+                  <h3 className="text-sm font-bold text-[#111111] mb-1">{item.title}</h3>
+                  <p className="text-xs text-black/60 leading-relaxed">{item.subtitle}</p>
+                </div>
+              </motion.button>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      <AnimatePresence>
+        {selectedItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedItem(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl"
+            >
+              <div className="relative bg-[#111111] max-h-[70vh] flex items-center justify-center">
+                <img
+                  src={selectedItem.image}
+                  alt={selectedItem.title}
+                  className="max-h-[70vh] w-auto object-contain"
+                />
+                <button
+                  onClick={() => setSelectedItem(null)}
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center cursor-pointer"
+                  aria-label="Fechar visualização"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="p-6 flex items-center justify-between gap-4">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#ad07d7]">
+                    {selectedItem.category}
+                  </span>
+                  <h3 className="text-lg font-bold text-[#111111]">{selectedItem.title}</h3>
+                  <p className="text-xs text-black/60">{selectedItem.subtitle}</p>
+                </div>
+                <a
+                  href={BRAND.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary text-xs px-5 py-2.5 flex-shrink-0"
+                >
+                  Quero algo assim
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
+
+const OnboardingJourneySection = () => (
+  <section className="py-16 md:py-20 bg-white border-y border-black/10">
+    <div className="container mx-auto max-w-6xl px-5">
+      <div className="max-w-3xl mb-10">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+          Como Começamos
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-2">
+          Do primeiro contato ao projeto no ar
+        </h2>
+        <p className="text-sm sm:text-base text-black/60">
+          Um processo claro e transparente antes e depois de você fechar com a PVS.
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {ONBOARDING_STEPS.map((item) => (
+          <div key={item.step} className="card-white p-6 relative">
+            <div className="w-10 h-10 rounded-xl bg-[#ad07d7]/10 text-[#ad07d7] font-display font-extrabold text-sm flex items-center justify-center mb-4">
+              {item.step}
+            </div>
+            <h3 className="text-base font-bold text-[#111111] mb-2">{item.title}</h3>
+            <p className="text-xs sm:text-sm text-black/65 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const InteractiveDiagnosticBuilder = () => {
+  const [companyName, setCompanyName] = useState('');
+  const [selectedOptions, setSelectedOptions] = useState<string[]>([
+    'Tráfego Pago (Google & Meta Ads)',
+  ]);
+
+  const toggleOption = (option: string) => {
+    setSelectedOptions((prev) =>
+      prev.includes(option) ? prev.filter((item) => item !== option) : [...prev, option]
+    );
+  };
+
+  const buildWhatsAppLink = () => {
+    const companyText = companyName.trim() ? `Empresa: *${companyName.trim()}*\n` : '';
+    const listText =
+      selectedOptions.length > 0
+        ? selectedOptions.map((o) => `• ${o}`).join('\n')
+        : '• Diagnóstico geral';
+    const message = `Olá! Vim pelo site da Agência PVS e montei meu pré-diagnóstico:\n\n${companyText}Interesses selecionados:\n${listText}\n\nGostaria de agendar minha reunião de diagnóstico!`;
+    return `https://wa.me/5511915589705?text=${encodeURIComponent(message)}`;
+  };
+
+  return (
+    <section id="pre-diagnostico" className="py-16 md:py-20">
+      <div className="container mx-auto max-w-5xl px-5">
+        <div className="card-white p-7 sm:p-10 border-[#ad07d7]/25">
+          <div className="max-w-2xl mb-7">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#ad07d7]">
+              Pré-Diagnóstico Interativo
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mt-1.5 mb-2">
+              Monte o foco da sua reunião em 10 segundos
+            </h2>
+            <p className="text-sm text-black/60">
+              Selecione o que faz sentido para o momento da sua empresa e envie direto para nossa
+              equipe no WhatsApp.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <label
+              htmlFor="company-input"
+              className="block text-xs font-bold uppercase tracking-wider text-black/55 mb-2"
+            >
+              Nome da sua empresa (opcional)
+            </label>
+            <input
+              id="company-input"
+              type="text"
+              value={companyName}
+              onChange={(e) => setCompanyName(e.target.value)}
+              placeholder="Ex.: Construtora Silva / Clínica Exemplo"
+              className="w-full max-w-md px-4 py-3 rounded-xl bg-[#FAF9F6] border border-black/15 text-sm text-[#111111] focus:outline-none focus:border-[#ad07d7]"
+            />
+          </div>
+
+          <div className="mb-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-black/55 mb-3">
+              O que você quer estruturar?
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {DIAGNOSTIC_OPTIONS.map((option) => {
+                const active = selectedOptions.includes(option);
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => toggleOption(option)}
+                    className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
+                      active
+                        ? 'bg-[#ad07d7] border-[#ad07d7] text-white shadow-sm'
+                        : 'bg-[#FAF9F6] border-black/10 text-[#111111] hover:border-[#ad07d7]/50'
+                    }`}
+                  >
+                    <CheckCircle2
+                      size={15}
+                      className={active ? 'text-white' : 'text-black/30'}
+                    />
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="pt-6 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs text-black/60">
+              <strong>{selectedOptions.length}</strong>{' '}
+              {selectedOptions.length === 1 ? 'frente selecionada' : 'frentes selecionadas'} para
+              análise na reunião.
+            </p>
+            <a
+              href={buildWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary text-sm"
+            >
+              Enviar Pré-Diagnóstico no WhatsApp <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#111111]">
@@ -992,8 +1262,11 @@ export default function App() {
       <AboutSection />
       <ContrastSection />
       <StoriesCasesSection />
+      <PortfolioGallerySection />
       <ServicesSection />
       <FlowSection />
+      <OnboardingJourneySection />
+      <InteractiveDiagnosticBuilder />
       <FAQSection />
       <FinalCTA />
       <Footer />

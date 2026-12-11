@@ -222,3 +222,97 @@ export const FAQS = [
       'Não enviamos pacotes genéricos sem entender sua operação. Agende uma reunião gratuita de diagnóstico pelo WhatsApp para montarmos o plano sob medida.',
   },
 ];
+
+export const PORTFOLIO_ITEMS = [
+  {
+    id: 'p-construforti',
+    title: 'Campanha Varejo — Construforti',
+    category: 'Criativos',
+    image: '/cases/construforti-criativo.png',
+    subtitle: 'Design promocional e tráfego local em Atibaia',
+  },
+  {
+    id: 'p-lubru',
+    title: 'Posicionamento — Lubru Odontologia',
+    category: 'Criativos',
+    image: '/cases/lubru-criativo.png',
+    subtitle: 'Comunicação humanizada para captação de pacientes',
+  },
+  {
+    id: 'p-drone',
+    title: 'Captação Aérea & Obra com Drone',
+    category: 'Audiovisual & Drone',
+    image: '/dronepvs.jpeg',
+    subtitle: 'Imagens 4K presenciais para valorizar estrutura e entrega',
+  },
+  {
+    id: 'p-sites',
+    title: 'Sites & Landing Pages Responsivas',
+    category: 'Sites',
+    image: '/sitesresponsivospvs.png',
+    subtitle: 'Arquitetura focada em velocidade e conversão no WhatsApp',
+  },
+  {
+    id: 'p-casadamamis',
+    title: 'Criativos Delivery — Casa da Mamis',
+    category: 'Criativos',
+    image: '/cases/casadamamis-criativo.png',
+    subtitle: 'Peças de alto apetite visual para pedidos diários',
+  },
+  {
+    id: 'p-producao',
+    title: 'Produção de Conteúdo & Roteiros',
+    category: 'Audiovisual & Drone',
+    image: '/socialmedia.jpeg',
+    subtitle: 'Gravação presencial e edição estratégica para Reels',
+  },
+  {
+    id: 'p-morumbi',
+    title: 'Identidade & Social — Morumbi',
+    category: 'Criativos',
+    image: '/cases/morumbi-criativo.png',
+    subtitle: 'Padronização visual e presença contínua',
+  },
+  {
+    id: 'p-trafego',
+    title: 'Gestão de Anúncios & Performance',
+    category: 'Sites',
+    image: '/socialmediapvs.jpeg',
+    subtitle: 'Estrutura completa conectando Meta Ads, Google Ads e conversão',
+  },
+];
+
+export const ONBOARDING_STEPS = [
+  {
+    step: '01',
+    title: 'Reunião de Diagnóstico',
+    description: 'Mapeamos sua presença atual, canais de aquisição e gargalos comerciais.',
+  },
+  {
+    step: '02',
+    title: 'Proposta Sob Medida',
+    description: 'Apresentamos o plano ideal em PDF para o momento e porte da sua empresa.',
+  },
+  {
+    step: '03',
+    title: 'Contrato & Briefing',
+    description: 'Formalizamos a parceria e coletamos todas as informações e acessos da marca.',
+  },
+  {
+    step: '04',
+    title: 'Captação & Escala',
+    description: 'Entramos em campo com produção, tráfego, automação, CRM e treinamento.',
+  },
+];
+
+export const DIAGNOSTIC_OPTIONS = [
+  'Social Media & Roteiros',
+  'Captação de Imagens & Drone',
+  'Site Profissional / Landing Page',
+  'Tráfego Pago (Google & Meta Ads)',
+  'Automação no WhatsApp',
+  'Estruturação Comercial',
+  'Treinamento de Equipe',
+  'CRM Próprio PVS',
+];
+
